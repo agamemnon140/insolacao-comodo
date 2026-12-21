@@ -77,7 +77,7 @@ button,select{font:13px var(--font-body);color:var(--ink);background:var(--surfa
 button:hover,select:hover{border-color:var(--ink-3)}
 button.on{background:var(--ink);color:var(--surface);border-color:var(--ink)}
 button.play{min-width:84px}
-.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(122px,1fr));gap:10px}
 .tile{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:grid;gap:2px}
 .tile .k{font-size:12px;color:var(--ink-3)}
 .tile .v{font:500 20px var(--font-mono);font-variant-numeric:tabular-nums}
@@ -222,7 +222,7 @@ header .sub{flex-basis:100%}
           <div><button type="button" class="mini" id="bHoleAdd">+ Adicionar furo</button></div>
           <p class="hint" style="margin:0">Posição do furo medida a partir do canto inferior esquerdo da janela, vista de dentro. O furo fica na face interna da parede; o recorte da parede e o beiral decidem quando o sol passa por ele. Feche as folhas para ver só a luz dos furos.</p>
         </div>
-        <p class="hint" id="noLeaves" style="margin:0" hidden>Envidraçamento de correr em vidro incolor, sem folhas opacas: abrir ou fechar os vidros não muda o sol que entra. Ajuste as medidas e a orientação na outra aba.</p>
+        <p class="hint" id="noLeaves" style="margin:0" hidden>Caixilho em vidro incolor, sem folhas opacas: abrir ou fechar os vidros não muda o sol que entra. Ajuste as medidas e a orientação na outra aba.</p>
       </div>
       <div class="tabpane" id="tab-medidas" role="tabpanel" hidden>
         <fieldset>
@@ -245,6 +245,21 @@ header .sub{flex-basis:100%}
           <legend>Beiral</legend>
           <div class="f"><label for="pOhD">Projeção, cm</label><input id="pOhD" type="number" step="1" min="0" value="25"></div>
           <div class="f"><label for="pOhOff">Altura acima do topo da janela, cm<span class="est">estimado</span></label><input id="pOhOff" type="number" step="1" min="0" value="0"></div>
+        </fieldset>
+        <fieldset id="fsBal">
+          <legend>Sacada coberta à frente da janela</legend>
+          <div class="f"><label for="pBalD">Da janela ao vão externo, m<span class="est">foto</span></label><input id="pBalD" type="number" step="0.05" min="0" value="0"></div>
+          <div class="f"><label for="pOa">Vão externo: início a partir do canto esquerdo, m<span class="est">foto</span></label><input id="pOa" type="number" step="0.05" value="0"></div>
+          <div class="f"><label for="pOw">Vão externo: largura, m<span class="est">foto</span></label><input id="pOw" type="number" step="0.05" min="0" value="0"></div>
+          <div class="f"><label for="pOz">Altura livre sob a viga, m<span class="est">foto</span></label><input id="pOz" type="number" step="0.05" min="0" value="0"></div>
+        </fieldset>
+        <fieldset>
+          <legend>Mesa do computador</legend>
+          <div class="f"><label for="kD">Da janela à mesa, m</label><input id="kD" type="number" step="0.05" min="0" value="1"></div>
+          <div class="f"><label for="kU">Do canto esquerdo à mesa, m<span class="est">foto</span></label><input id="kU" type="number" step="0.05" min="0" value="0.87"></div>
+          <div class="f"><label for="kL">Comprimento, m<span class="est">foto</span></label><input id="kL" type="number" step="0.05" min="0.3" value="1"></div>
+          <div class="f"><label for="kW">Largura, m<span class="est">foto</span></label><input id="kW" type="number" step="0.05" min="0.3" value="0.6"></div>
+          <div class="f"><label for="kZ">Altura do rosto sentado, m</label><input id="kZ" type="number" step="0.05" min="0.8" max="1.8" value="1.3"></div>
         </fieldset>
         <fieldset>
           <legend>Luz natural</legend>
@@ -368,6 +383,8 @@ header .sub{flex-basis:100%}
         <li>Essa abertura é projetada na direção dos raios e recortada contra piso, parede do fundo e paredes laterais. As áreas são exatas para essa geometria.</li>
         <li>Os prédios à frente entram como um horizonte uniforme: abaixo da altura angular informada não passa sol, e o céu é trocado por fachadas iluminadas. O cômodo é tratado como um trapézio sem divisórias internas (móveis, armários e paredes baixas não fazem sombra).</li>
         <li>O beiral é tratado como contínuo ao longo da fachada. Medidas marcadas como estimadas não vieram de projeto e podem ser editadas.</li>
+        <li>Loft: a janela interna fica atrás de uma sacada coberta. Sol e céu precisam passar também pelo vão externo, entre os pilares e sob a viga. Teto, piso e paredes da sacada devolvem parte da luz, tratada como um brilho médio uniforme. A transmissão do vidro já desconta o caixilho. As medidas da sacada foram estimadas pela perspectiva de uma foto e podem ter uns 15% de erro.</li>
+        <li>Mesa do computador: tampo a 0,75 m e rosto na altura informada. O sol é testado no tampo inteiro e no ponto do rosto. A mesa, a cadeira e o monitor não fazem sombra no cômodo.</li>
         <li>Luz natural: céu padrão CIE (limpo ou encoberto) com iluminâncias externas do IES. A parcela do céu é integrada ponto a ponto pela abertura (com recorte da parede e do beiral); a luz refletida é calculada por radiosidade entre cerca de 200 trechos de piso, teto e paredes, com transmissão do vidro e refletâncias editáveis. Referências: 300 lx é confortável para leitura; 100 lx já parece penumbra.</li>
         <li>Ponto escolhido: toque no piso para medir a luz natural na altura do plano de leitura naquele ponto. O sol direto no ponto é testado raio a raio pela abertura, com parede, beiral, montante e folhas fechadas.</li>
         <li>Furos: cada furo é tratado como um ponto na face interna da janela. O raio de sol que passa por ele (se a parede e o beiral deixarem) é seguido até o piso ou uma parede; a linha mostra onde cai o ponto de luz ao longo do dia. O ponto é uma pequena imagem do sol: cerca de 1 cm por metro de distância, mais o tamanho do furo, esticado quando o sol está baixo.</li>
@@ -452,9 +469,10 @@ function apertureRects(s){
   if(s.U<=5e-4||s.Ef<=5e-4) return [];
   const [u0,u1]=winU(), z0=P.sill, z1=P.sill+P.wh;
   const a=s.Nr*P.wallT/s.Ef;
-  const uLo=Math.max(u0,u0+a), uHi=Math.min(u1,u1+a);
+  let uLo=Math.max(u0,u0+a), uHi=Math.min(u1,u1+a);
   let zHi=z1-s.U*P.wallT/s.Ef;
   if(P.ohD>0) zHi=Math.min(zHi, z1+P.ohOff-s.U*(P.wallT+P.ohD)/s.Ef);
+  if(P.balD>0){const b=s.Nr*P.balD/s.Ef; uLo=Math.max(uLo,P.oa+b); uHi=Math.min(uHi,P.oa+P.ow+b); zHi=Math.min(zHi,P.oz-s.U*P.balD/s.Ef);}
   if(uHi-uLo<=1e-6||zHi-z0<=1e-6) return [];
   const uc=(u0+u1)/2, m=P.mull/2, segs=[];
   if(!P.closeL&&uc-m>uLo) segs.push([uLo,Math.min(uHi,uc-m)]);
@@ -566,6 +584,14 @@ const LX={tau:0.75,rf:0.3,rw:0.6,rc:0.8,rg:0.2,hwp:0.75};
 let SKY='clear', luxVer=0;
 const SKYG=(()=>{const g=[],nz=9,na=24;for(let i=0;i<nz;i++){const a0=i*Math.PI/2/nz,a1=(i+1)*Math.PI/2/nz,zm=(a0+a1)/2,dw=(Math.cos(a0)-Math.cos(a1))*2*Math.PI/na;for(let j=0;j<na;j++){const a=(j+.5)*2*Math.PI/na;g.push({x:Math.sin(zm)*Math.sin(a),y:Math.sin(zm)*Math.cos(a),z:Math.cos(zm),dw});}}return g;})();
 const fClear=g=>1+10*(Math.exp(-3*g)-Math.exp(-1.5*Math.PI))+0.45*Math.cos(g)**2;
+/* Sacada: a luz que entra pelo vão externo se espalha no teto, piso e paredes dela (média de esfera integradora) */
+function balLum(st){
+  if(!(P.balD>0)) return 0;
+  let Ev=st.Lo*Math.PI/2; for(const c of SKYG){const cs=c.x*st.sf+c.y*st.cf; if(cs>0) Ev+=skyLum(st,c.x,c.y,c.z)*cs*c.dw;}
+  if(st.sp.alt>P.obs&&st.s.Ef>0) Ev+=st.Edn*st.s.Ef;
+  const f=P.W*P.balD, w=2*P.H*(P.W+P.balD), Ao=P.ow*P.oz, Ai=P.ww*P.wh, A=2*f+w, rho=(f*LX.rf+f*LX.rc+Math.max(0,w-Ao-Ai)*LX.rw)/A;
+  return Ev*Ao*rho/(A*(1-rho))/Math.PI;
+}
 const phiClear=cz=>1-Math.exp(-0.32/Math.max(cz,0.02));
 function skyState(doy,minute){
   const sp=sunPos(doy,minute); if(sp.alt<=0.5) return null;
@@ -574,7 +600,8 @@ function skyState(doy,minute){
   let k;
   if(clear){let sum=0;for(const c of SKYG){sum+=fClear(Math.acos(clamp(c.x*S[0]+c.y*S[1]+c.z*S[2],-1,1)))*phiClear(c.z)*c.z*c.dw;}k=Edh/sum;}
   else k=Edh*9/(7*Math.PI);
-  return {sp,s:sunLocal(sp.alt,sp.az),sa,S,Edh,Edn,k,clear,sf:Math.sin(P.facade*rad),cf:Math.cos(P.facade*rad),so:Math.sin(P.obs*rad),Lo:LX.rg*(Edh+Edn*sa)/Math.PI};
+  const st={sp,s:sunLocal(sp.alt,sp.az),sa,S,Edh,Edn,k,clear,sf:Math.sin(P.facade*rad),cf:Math.cos(P.facade*rad),so:Math.sin(P.obs*rad),Lo:LX.rg*(Edh+Edn*sa)/Math.PI};
+  st.Lb=balLum(st); return st;
 }
 function skyLum(st,x,y,z){
   if(z<st.so) return st.Lo;
@@ -586,13 +613,14 @@ function passOut(G,u,z,ef,lat,up){
   const t=P.wallT/ef, uo=u+lat*t, zo=z+up*t;
   if(uo<G.u0||uo>G.u1||zo<G.z0||zo>G.z1) return false;
   if(P.ohD>0&&up>0&&z+up*(P.wallT+P.ohD)/ef>G.z1+P.ohOff) return false;
+  if(P.balD>0){const k=P.balD/ef, ub=u+lat*k, zb=z+up*k; if(ub<P.oa||ub>P.oa+P.ow||zb<0||zb>P.oz) return false;}
   return true;
 }
 function winSamples(G,step){const out=[];for(const [a,b] of G.segs){const nu=Math.max(1,Math.round((b-a)/step)),nz=Math.max(1,Math.round((G.z1-G.z0)/step)),du=(b-a)/nu,dz=(G.z1-G.z0)/nz;for(let i=0;i<nu;i++)for(let j=0;j<nz;j++)out.push([a+(i+.5)*du,G.z0+(j+.5)*dz,du*dz]);}return out;}
 /* Luz refletida: radiosidade entre piso, teto e paredes (cômodo convexo, sem obstruções internas) */
 let RAD=null;
 function cellOf(x,y,z){if(z<=0)return 216;const zen=Math.acos(Math.min(1,z)),i=Math.min(8,Math.floor(zen/(Math.PI/18)));let a=Math.atan2(x,y);if(a<0)a+=2*Math.PI;return i*24+Math.min(23,Math.floor(a/(Math.PI/12)));}
-function skyCells(st){const L=new Float64Array(217);for(let k=0;k<216;k++){const c=SKYG[k];L[k]=skyLum(st,c.x,c.y,c.z);}L[216]=st.Lo;return L;}
+function skyCells(st){const L=new Float64Array(218);for(let k=0;k<216;k++){const c=SKYG[k];L[k]=skyLum(st,c.x,c.y,c.z);}L[216]=st.Lo;L[217]=st.Lb;return L;}
 function mapGrid(){const c=Math.max(0.1,Math.max(P.L,P.W)/60);return {c,nx:Math.ceil(P.L/c-1e-6),ny:Math.ceil(P.W/c-1e-6)};}
 function invertM(M,n){const A=Float64Array.from(M),I=new Float64Array(n*n);for(let i=0;i<n;i++)I[i*n+i]=1;
   for(let c=0;c<n;c++){const d=A[c*n+c];for(let k=0;k<n;k++){A[c*n+k]/=d;I[c*n+k]/=d;}
@@ -618,11 +646,11 @@ function buildRad(){
     const sc=sum>1?1/sum:1; for(let j=0;j<n;j++) M[i*n+j]=(i===j?1:0)-pi.rho*row[j]*sc;}
   const T=invertM(M,n); for(let i=0;i<n;i++) for(let j=0;j<n;j++) T[i*n+j]*=pt[j].rho;
   // vista do céu/solo de cada superfície através da janela, agrupada nas células do céu
-  const G=winGeo(), smp=winSamples(G,smpStep(120)), sf=Math.sin(P.facade*rad), cf=Math.cos(P.facade*rad), V=new Float64Array(n*217);
+  const G=winGeo(), smp=winSamples(G,smpStep(120)), sf=Math.sin(P.facade*rad), cf=Math.cos(P.facade*rad), V=new Float64Array(n*218);
   for(let i=0;i<n;i++){const p=pt[i]; if(p.face==='win')continue;
     for(const q of smp){const vx=-p.c[0],vy=q[0]-p.c[1],vz=q[1]-p.c[2],r2=Math.max(vx*vx+vy*vy+vz*vz,0.04),r=Math.sqrt(r2),dx_=vx/r,dy_=vy/r,dz_=vz/r;
-      const cp=p.n[0]*dx_+p.n[1]*dy_+p.n[2]*dz_, ef=-dx_; if(cp<=0||ef<=1e-6)continue; if(!passOut(G,q[0],q[1],ef,dy_,dz_))continue;
-      V[i*217+cellOf(ef*sf+dy_*cf,ef*cf-dy_*sf,dz_)]+=LX.tau*cp*ef*q[2]/r2;}}
+      const cp=p.n[0]*dx_+p.n[1]*dy_+p.n[2]*dz_, ef=-dx_; if(cp<=0||ef<=1e-6)continue; const ok=passOut(G,q[0],q[1],ef,dy_,dz_); if(!ok&&!(P.balD>0))continue;
+      V[i*218+(ok?cellOf(ef*sf+dy_*cf,ef*cf-dy_*sf,dz_):217)]+=LX.tau*cp*ef*q[2]/r2;}}
   const byFace={}; pt.forEach((p,i)=>{(byFace[p.face]=byFace[p.face]||[]).push(i); if(p.poly){let a=1e9,b=-1e9,c=1e9,d=-1e9;for(const q of p.poly){a=Math.min(a,q[0]);b=Math.max(b,q[0]);c=Math.min(c,q[1]);d=Math.max(d,q[1]);}p.bb=[a,b,c,d];}});
   const wFor=(px,py,pz)=>{const g=new Float64Array(n);for(let j=0;j<n;j++){const pj=pt[j],vx=pj.c[0]-px,vy=pj.c[1]-py,vz=pj.c[2]-pz,r2=vx*vx+vy*vy+vz*vz,r=Math.sqrt(r2);
       const cp=vz/r, cj=-(pj.n[0]*vx+pj.n[1]*vy+pj.n[2]*vz)/r; if(cp>0&&cj>0) g[j]=cp*cj*pj.A/(Math.PI*r2+pj.A);}
@@ -630,7 +658,7 @@ function buildRad(){
   const mg=mapGrid(), K=new Float32Array(mg.nx*mg.ny*n);
   for(let i=0;i<mg.nx;i++) for(let j=0;j<mg.ny;j++){const d=Math.min((i+.5)*mg.c,P.L-1e-3); let u=Math.min((j+.5)*mg.c,P.W-1e-3); if(!inFloor(d,u)){const ul=leftU(d)+0.02; if((j+1)*mg.c>ul&&inFloor(d,ul)) u=ul; else continue;} K.set(wFor(d,u,LX.hwp),(i*mg.ny+j)*n);}
   const wRef=refPts().map(r=>wFor(r[1],r[2],LX.hwp));
-  const uOf=w=>{const u=new Float64Array(217);for(let i=0;i<n;i++){const wi=w[i];if(!wi)continue;const o=i*217;for(let c=0;c<217;c++)u[c]+=wi*V[o+c];}return u;};
+  const uOf=w=>{const u=new Float64Array(218);for(let i=0;i<n;i++){const wi=w[i];if(!wi)continue;const o=i*218;for(let c=0;c<218;c++)u[c]+=wi*V[o+c];}return u;};
   const uRef=wRef.map(uOf);
   RAD={key,pt,n,T,V,K,mg,wRef,uRef,byFace,wFor,uOf}; return RAD;
 }
@@ -642,12 +670,12 @@ function sunE0(st,R){
       for(const i of R.byFace[f]||[]){const p=R.pt[i],bb=p.bb; if(bb[0]>b||bb[1]<a||bb[2]>d||bb[3]<c)continue; const ov=Math.abs(polyArea(clipConvex(sp,p.poly))); if(ov>1e-6) out.push([i,Es*ov/p.A]);}}}
   return out;
 }
-function radE0(st,R){const Lc=skyCells(st),n=R.n,E0=new Float64Array(n);for(let i=0;i<n;i++){let v=0;const o=i*217;for(let c=0;c<217;c++)v+=R.V[o+c]*Lc[c];E0[i]=v;}for(const [i,v] of sunE0(st,R))E0[i]+=v;return E0;}
+function radE0(st,R){const Lc=skyCells(st),n=R.n,E0=new Float64Array(n);for(let i=0;i<n;i++){let v=0;const o=i*218;for(let c=0;c<218;c++)v+=R.V[o+c]*Lc[c];E0[i]=v;}for(const [i,v] of sunE0(st,R))E0[i]+=v;return E0;}
 const dotv=(a,b)=>{let s=0;for(let i=0;i<a.length;i++)s+=a[i]*b[i];return s;};
 function scAt(st,G,smp,d,u,z){
   let sc=0;
   for(const q of smp){const vu=q[0]-u, vz=q[1]-z; if(vz<=0)continue; const r2=d*d+vu*vu+vz*vz, r=Math.sqrt(r2), ef=d/r, lat=vu/r, up=vz/r;
-    if(!passOut(G,q[0],q[1],ef,lat,up))continue;
+    if(!passOut(G,q[0],q[1],ef,lat,up)){sc+=st.Lb*up*ef*q[2]/r2; continue;}
     sc+=skyLum(st,ef*st.sf+lat*st.cf,ef*st.cf-lat*st.sf,up)*up*ef*q[2]/r2;}
   return LX.tau*sc;
 }
@@ -702,6 +730,32 @@ function holesUI(){
 function holesChanged(rebuild){ROOM.holes=HOLES.map(h=>({x:h.x,z:h.z})); saveRooms(); if(rebuild) holesUI(); if(state.mode==='holes'){draw3D(); drawPlan();} else holeBarUI();}
 document.getElementById('bHoleAdd').addEventListener('click',()=>{if(HOLES.length>=4) return; HOLES.push({x:Math.round(P.ww*25)/100,z:Math.round(P.wh*50)/100}); holesChanged(true); if(state.mode!=='holes') document.querySelector('[data-mode="holes"]').click();});
 /* ---------- Ponto escolhido ---------- */
+/* ---------- Mesa do computador ---------- */
+const DESK_Z=0.75;
+let DESK=null;
+/* face: 'u' = sentado do lado esquerdo da mesa, olhando para a direita; 'd' = na ponta da mesa, olhando para a janela */
+function deskRect(){return [DESK.d,DESK.d+DESK.l,DESK.u,DESK.u+DESK.w];}
+function deskSeat(){return DESK.face==='u'?[DESK.d+0.4*DESK.l,DESK.u-0.3]:[DESK.d+DESK.l+0.12,DESK.u+DESK.w/2];}
+function deskLit(e){
+  const [a,b,c,d]=deskRect(), s=e.s, out=[];
+  for(const q of e.rects){const z0=Math.max(q.z0,DESK_Z); if(q.z1<=z0) continue;
+    const p=clipRect([[q.u0,z0],[q.u1,z0],[q.u1,q.z1],[q.u0,q.z1]].map(([u,z])=>[s.Ef*(z-DESK_Z)/s.U,u+s.Nr*(z-DESK_Z)/s.U]),a,c,b,d); if(p.length>=3&&Math.abs(polyArea(p))>1e-4) out.push(p);}
+  return out;
+}
+let deskDayC=null, deskDayKey='';
+function getDeskDay(doy){
+  const key=luxVer+'|'+doy+'|'+JSON.stringify([P,DESK]); if(deskDayC&&deskDayKey===key) return deskDayC;
+  const G=winGeo(), [sd,su]=deskSeat(), o={t:[null,null,0],f:[null,null,0]};
+  const add=(q,m)=>{if(q[0]===null)q[0]=m; q[1]=m; q[2]+=STEP/60;};
+  for(let r=0;r<ROWS;r++){const m=T0+r*STEP, e=evalAt(doy,m); if(!e.rects.length) continue; if(deskLit(e).length) add(o.t,m); if(sunHits(e.sp,e.s,G,sd,su,DESK.z)) add(o.f,m);}
+  deskDayC=o; deskDayKey=key; return o;
+}
+function readDesk(){
+  const g=id=>parseFloat(document.getElementById(id).value), k={d:g('kD'),u:g('kU'),l:g('kL'),w:g('kW'),z:g('kZ')};
+  if(Object.values(k).some(v=>!isFinite(v))) return 'Preencha as medidas da mesa com números.';
+  if(k.d<0||k.d+k.l>P.L||k.u<leftU(k.d+k.l)||k.u+k.w>P.W) return 'A mesa sai do cômodo. Ajuste a posição ou o tamanho.';
+  Object.assign(DESK,k); return '';
+}
 let PICK=null;
 const pickKey=()=>PICK?nf(PICK.d,3)+','+nf(PICK.u,3)+','+LX.hwp:'-';
 function allPts(){const r=refPts(); return PICK?r.concat([['ponto escolhido',PICK.d,PICK.u]]):r;}
@@ -734,9 +788,10 @@ function pickUI(){
   document.getElementById('bPickClr').addEventListener('click',()=>setPick(null));
 }
 function refPts(){
-  if(ROOM.refs) return ROOM.refs.filter(r=>r[1]<P.L&&inFloor(r[1],r[2]));
+  const dk=['mesa do computador',DESK.d+DESK.l/2,DESK.u+DESK.w/2];
+  if(ROOM.refs) return ROOM.refs.map(r=>r[0]===dk[0]?dk:r).filter(r=>r[1]<P.L&&inFloor(r[1],r[2]));
   const wc=P.wOff+P.ww/2, at=d=>Math.max(wc,leftU(d)+0.3);
-  return [['perto da janela',Math.min(1,P.L/4)],['centro',P.L/2],['fundo',Math.max(P.L/2,P.L-0.5)]].map(([n,d])=>[n,d,at(d)]);
+  return [['perto da janela',Math.min(1,P.L/4)],['centro',P.L/2],['fundo',Math.max(P.L/2,P.L-0.5)]].map(([n,d])=>[n,d,at(d)]).concat([dk]);
 }
 const smpStep=n=>{const G=winGeo(),A=G.segs.reduce((a,q)=>a+(q[1]-q[0]),0)*(G.z1-G.z0);return Math.max(0.1,Math.sqrt(A/n));};
 function luxPoints(doy,minute,step){
@@ -812,10 +867,11 @@ function draw3D(){
   const [u0,u1]=winU(), z0=P.sill, z1=P.sill+P.wh, zo=z1+P.ohOff;
   const s=E.s, sunUp=E.sp.alt>0, front=s.Ef>0, HT=getHeat(), LM=state.mode==='lux'?getLuxMap():null, HM=state.mode==='holes';
   const sunDir=norm([-s.Ef,-s.Nr,s.U]);
-  const wc=[0,(u0+u1)/2,(z0+z1)/2], sd=Math.max(1.5,Math.max(Lr,Wr)*0.25);
+  const wc=[0,(u0+u1)/2,(z0+z1)/2], sd=Math.max(1.5,Math.max(Lr,Wr)*0.25)+P.balD;
   const sunPt=[wc[0]+sd*sunDir[0],wc[1]+sd*sunDir[1],wc[2]+sd*sunDir[2]];
   const fitPts=[]; for(const q of RG.floor){fitPts.push([q[0],q[1],0],[q[0],q[1],P.H]);}
   fitPts.push([-P.wallT-P.ohD,0,zo],[-P.wallT-P.ohD,Wr,zo]);
+  if(P.balD>0) for(const u of [Math.min(0,P.oa),Wr]) fitPts.push([-P.balD,u,0],[-P.balD,u,P.H]);
   if(sunUp&&front) fitPts.push(sunPt);
   let mnx=1e9,mxx=-1e9,mny=1e9,mxy=-1e9;
   for(const p of fitPts){const r=raw(p);mnx=Math.min(mnx,r[0]);mxx=Math.max(mxx,r[0]);mny=Math.min(mny,r[1]);mxy=Math.max(mxy,r[1]);}
@@ -832,6 +888,13 @@ function draw3D(){
   for(const k of ['back','left','right','win']){const wl=RG.walls[k];F.push({k,n:[-wl.o[0],-wl.o[1],0],p0:[wl.a[0],wl.a[1],0],to:(x,y)=>[wl.a[0]+x*wl.e[0],wl.a[1]+x*wl.e[1],y],dim:[wl.len,P.H],col:k==='back'||k==='win'?C.b:C.a});}
   const quad=fc=>fc.k==='floor'?floorPts:[fc.to(0,0),fc.to(fc.dim[0],0),fc.to(fc.dim[0],fc.dim[1]),fc.to(0,fc.dim[1])];
   const gs=Math.max(Lr,Wr)>8?1:0.5;
+  const balcony=()=>{ if(!(P.balD>0)) return; const x=-P.balD, a=Math.min(0,P.oa), b0=P.oa, b1=P.oa+P.ow, c=alpha(C.ink2,0.22);
+    poly([[0,a,0],[x,a,0],[x,Wr,0],[0,Wr,0]],alpha(C.ink3,0.12),C.ink3,1);
+    if(b0>a+0.01) poly([[x,a,0],[x,b0,0],[x,b0,P.H],[x,a,P.H]],c,C.ink2,1);
+    if(b1<Wr-0.01) poly([[x,b1,0],[x,Wr,0],[x,Wr,P.H],[x,b1,P.H]],c,C.ink2,1);
+    poly([[x,b0,P.oz],[x,Math.min(b1,Wr),P.oz],[x,Math.min(b1,Wr),P.H],[x,b0,P.H]],c,C.ink2,1);
+    line([0,a,P.H],[x,a,P.H],C.ink3,1,[3,4]); line([0,Wr,P.H],[x,Wr,P.H],C.ink3,1,[3,4]); line([0,Wr,0],[0,Wr,P.H],C.ink3,1,[3,4]);};
+  const balBack=cam[0]>-P.balD; if(balBack) balcony();
   for(const fc of F){
     const vis=dot(fc.n,sub(cam,fc.p0))>0;
     if(!vis){poly(quad(fc),null,C.ink3,1,[3,4]);continue;}
@@ -855,6 +918,15 @@ function draw3D(){
    if(ROOM.leaves&&P.closeR) poly([[0,uc,z0],[0,u1,z0],[0,u1,z1],[0,uc,z1]],alpha(C.ink2,0.75),null);
    if(P.mull>0) poly([[0,uc-P.mull/2,z0],[0,uc+P.mull/2,z0],[0,uc+P.mull/2,z1],[0,uc-P.mull/2,z1]],C.ink2,null);}
   if(P.ohD>0) poly([[-P.wallT,0,zo],[-P.wallT-P.ohD,0,zo],[-P.wallT-P.ohD,Wr,zo],[-P.wallT,Wr,zo]],alpha(C.ink2,0.35),C.ink2,1);
+  if(!balBack) balcony();
+  // mesa do computador, cadeira e altura do rosto
+  {const [a,b,c,d]=deskRect(), z=DESK_Z, leg=C.ink2, [sd_,su_]=deskSeat(), k=0.22;
+    for(const [x,y] of [[a,c],[a,d],[b,d],[b,c]]) line([x,y,0],[x,y,z],leg,1);
+    poly([[a,c,z],[b,c,z],[b,d,z],[a,d,z]],alpha(css('--surface'),0.82),leg,1.5);
+    if(!HT&&!LM&&!HM) for(const p of deskLit(E)) poly(p.map(q=>[q[0],q[1],z]),alpha(C.sun,0.9),null);
+    poly([[sd_-k,su_-k,0.46],[sd_+k,su_-k,0.46],[sd_+k,su_+k,0.46],[sd_-k,su_+k,0.46]],alpha(leg,0.35),leg,1);
+    line([sd_,su_,0.46],[sd_,su_,DESK.z-0.12],leg,3); const q=pr([sd_,su_,DESK.z]), r1=pr([sd_,su_,DESK.z+0.12]);
+    ctx.beginPath(); ctx.arc(q[0],q[1],Math.max(3,Math.hypot(q[0]-r1[0],q[1]-r1[1])),0,7); ctx.fillStyle=leg; ctx.fill();}
   // raios
   if(!HT&&!LM&&!HM&&E.rects.length){
     for(const r of E.rects) for(const [u,z] of [[r.u0,r.z0],[r.u1,r.z0],[r.u1,r.z1],[r.u0,r.z1]]){
@@ -934,6 +1006,14 @@ function drawPlan(){
   ctx.strokeStyle=C.ink3;ctx.lineWidth=1;
   for(const k in T){pathXY(corners(k));ctx.stroke();}
   pathXY([T.win(u0,P.sill),T.win(u1,P.sill),T.win(u1,P.sill+P.wh),T.win(u0,P.sill+P.wh)]);ctx.strokeStyle=C.ink2;ctx.lineWidth=1.5;ctx.stroke();
+  // mesa do computador
+  {const [a,b,c,d]=deskRect(), [sd,su]=deskSeat(), p=S(su,sd), r0=Math.max(3.5,0.14*sc);
+    pathXY([[c,a],[d,a],[d,b],[c,b]]); if(mode!=='lux'&&!g){ctx.fillStyle=alpha(css('--surface'),0.75);ctx.fill();}
+    if(mode==='instant') for(const q of deskLit(E)){pathXY(q.map(v=>[v[1],v[0]]));ctx.fillStyle=alpha(C.sun,0.92);ctx.fill();}
+    pathXY([[c,a],[d,a],[d,b],[c,b]]); ctx.strokeStyle=C.ink2; ctx.lineWidth=1.5; ctx.stroke();
+    ctx.beginPath(); ctx.arc(p[0],p[1],r0,0,7); ctx.fillStyle=C.ink2; ctx.fill();
+    const n=DESK.face==='u'?[1,0]:[0,-1]; ctx.beginPath(); ctx.moveTo(p[0]+n[0]*r0,p[1]+n[1]*r0); ctx.lineTo(p[0]+n[0]*(r0+5),p[1]+n[1]*(r0+5)); ctx.lineWidth=2.5; ctx.stroke();
+    if(mode!=='lux'){const t=S((c+d)/2,(a+b)/2); ctx.fillStyle=C.ink; ctx.font='11px '+css('--font-body'); ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText('mesa',t[0],t[1]);}}
   // pontos de referência da luz natural
   if(mode==='lux'){ctx.fillStyle=C.ink;ctx.font='11px '+css('--font-body');ctx.textAlign='left';ctx.textBaseline='middle';
     for(const [n,d,u] of refPts()){const p=S(u,d);ctx.beginPath();ctx.arc(p[0],p[1],3.5,0,7);ctx.fill();ctx.fillText(n,p[0]+6,p[1]);}}
@@ -1071,6 +1151,7 @@ function updateTiles(){
       const hit=PICK&&p&&sunHits(e.sp,e.s,winGeo(),PICK.d,PICK.u,LX.hwp);
       return {now:1,k:'Luz natural · '+rp[mid][0],v:p?fmtLux(p[mid])+' lx':'—',d:p?(hit?'+ sol direto no ponto agora · ':'')+rp.map((r,i)=>i===mid?null:r[0]+' '+fmtLux(p[i])).filter(Boolean).join(' · ')+' lx · céu '+(SKY==='clear'?'limpo':'nublado'):'sol abaixo do horizonte'};})(),
     {k:'Sol direto em '+fmtDate(state.doy),v:dd.hours>0?nf(dd.hours,1)+' h':'0 h',d:(dd.first!==null?'das '+fmtTime(dd.first)+' às '+fmtTime(dd.last+STEP):'sem sol direto neste dia')+(()=>{const pa=getPtAnn(); if(!pa) return ''; const q=pa.days[state.doy-1]; return ' · no ponto: '+(q.hours>0?nf(q.hours,1)+' h, '+fmtTime(q.first)+'–'+fmtTime(q.last+STEP):'nenhum');})()},
+    (()=>{const q=getDeskDay(state.doy), R=x=>x[2]>0?nf(x[2],1)+' h, '+fmtTime(x[0])+'–'+fmtTime(x[1]+STEP):'nenhum'; return {k:'Mesa do computador · sol direto',v:q.t[2]>0?nf(q.t[2],1)+' h':'0 h',d:'no tampo: '+R(q.t)+' · no rosto: '+R(q.f)};})(),
     {k:'Energia direta no dia',v:nf(dd.kwh,2)+' kWh',d:'maior mancha no piso '+nf(dd.maxF)+' m², alcance '+nf(dd.maxD)+' m'},
   ];
   document.getElementById('tiles').innerHTML=tiles.map(t=>`<div class="tile${t.now?' now':''}"><span class="k">${t.k}</span><span class="v">${t.v}</span><span class="d">${t.d}</span></div>`).join('');
@@ -1084,7 +1165,7 @@ function renderAll(){readRamp(); leafLabels(); syncTimeRange(); renderInstant();
 function readParams(){
   const g=id=>parseFloat(document.getElementById(id).value);
   const nl={tau:g('pTau')/100,rf:g('pRf')/100,rw:g('pRw')/100,rc:g('pRc')/100,hwp:g('pHwp')};
-  const np={W:g('pW'),L:g('pL'),wb:g('pWb'),H:g('pH'),ww:g('pWW'),wOff:g('pWOff'),wh:g('pWH'),sill:g('pSill'),mull:g('pMull')/100,wallT:g('pWallT')/100,ohD:g('pOhD')/100,ohOff:g('pOhOff')/100,facade:g('pFac'),lat:g('pLat'),lon:g('pLon'),obs:g('pObs')};
+  const np={W:g('pW'),L:g('pL'),wb:g('pWb'),H:g('pH'),ww:g('pWW'),wOff:g('pWOff'),wh:g('pWH'),sill:g('pSill'),mull:g('pMull')/100,wallT:g('pWallT')/100,ohD:g('pOhD')/100,ohOff:g('pOhOff')/100,facade:g('pFac'),lat:g('pLat'),lon:g('pLon'),obs:g('pObs'),balD:g('pBalD'),oa:g('pOa'),ow:g('pOw'),oz:g('pOz')};
   const err=document.getElementById('err');
   if(Object.values(np).some(v=>!isFinite(v))||Object.values(nl).some(v=>!isFinite(v))){err.textContent='Preencha todos os campos com números.';return false;}
   if(np.wOff+np.ww>np.W+1e-9){err.textContent='A janela passa do fim da parede. Reduza a largura da janela ou a distância do canto.';return false;}
@@ -1094,30 +1175,43 @@ function readParams(){
   if(nl.hwp<0||nl.hwp>=np.H){err.textContent='O plano de leitura precisa ficar entre o piso e o teto.';return false;}
   if(np.obs<0||np.obs>80){err.textContent='Use uma altura angular dos prédios entre 0° e 80°.';return false;}
   if(Math.abs(np.lat)>66){err.textContent='Use uma latitude entre −66° e 66°.';return false;}
-  err.textContent=''; Object.assign(P,np); Object.assign(LX,nl); roomGeo(); CELL=clamp(Math.max(P.L,P.W)/90,0.05,0.15);
+  if(np.balD>0&&(np.ow<=0||np.oz<=0||np.oz>np.H)){err.textContent='Na sacada, o vão externo precisa de largura e de uma altura livre até o pé-direito.';return false;}
+  err.textContent=''; Object.assign(P,np); Object.assign(LX,nl); roomGeo();
+  {const m=readDesk(); if(m){err.textContent=m;return false;}} CELL=clamp(Math.max(P.L,P.W)/90,0.05,0.15);
   if(PICK&&!inFloor(PICK.d,PICK.u)){PICK=null; ROOM.pick=null;} saveRooms(); if(document.getElementById('pickBar')) pickUI(); return true;
 }
 /* ---------- Cômodos ---------- */
 const ROOMS={
   valinhos:{sub:'Janela a leste em Valinhos (SP) · sol direto e luz natural ao longo de 2026',leaves:true,refs:null,
-    P:{W:3,L:4.2,wb:3,H:2.7,ww:1.2,wOff:0.9,wh:0.9,sill:1.1,mull:0.05,wallT:0.15,ohD:0.25,ohOff:0,facade:90,lat:-22.97,lon:-47,obs:0,closeL:false,closeR:false},
+    P:{W:3,L:4.2,wb:3,H:2.7,ww:1.2,wOff:0.9,wh:0.9,sill:1.05,mull:0.13,wallT:0.15,ohD:0.25,ohOff:0,facade:90,lat:-22.97,lon:-47,obs:0,closeL:false,closeR:false,balD:0,oa:0,ow:0,oz:0},
+    desk:{d:1,u:0.87,l:1,w:0.6,z:1.3,face:'u'},
     LX:{tau:0.75,rf:0.3,rw:0.6,rc:0.8,hwp:0.75},holes:[{x:0.6,z:0.89},{x:0.91,z:0.01}]},
-  sp:{sub:'Loft de 85 m² com a sacada envidraçada (5,90 m) voltada a S (175°, medido) · Brooklin, São Paulo',leaves:false,
-    refs:[['sofá',1.7,4.2],['mesa de jantar',5.9,2.4],['cama da suíte',12.1,3.2]],
-    P:{W:5.95,L:13.55,wb:3.9,H:3.5,ww:5.9,wOff:0.03,wh:3.32,sill:0,mull:0,wallT:0.1,ohD:0,ohOff:0,facade:175,lat:-23.6,lon:-46.69,obs:0,closeL:false,closeR:false},
-    LX:{tau:0.78,rf:0.3,rw:0.6,rc:0.8,hwp:0.75},holes:[]}
+  sp:{sub:'Loft de 85 m², janela de 3,8 m atrás de uma sacada coberta voltada a S (175°, medido) · Brooklin, São Paulo',leaves:false,bal:true,
+    refs:[['sofá',0.7,1.6],['mesa do computador',3,1.6],['cama da suíte',9.55,2.8]],
+    P:{W:5.56,L:11,wb:3.9,H:3.5,ww:3.79,wOff:0.36,wh:3.08,sill:0,mull:0,wallT:0.1,ohD:0,ohOff:0,facade:175,lat:-23.6,lon:-46.69,obs:3,closeL:false,closeR:false,balD:2.55,oa:-0.4,ow:4.28,oz:3.02},
+    desk:{d:2.3,u:1.13,l:1.4,w:0.9,z:1.3,face:'d'},
+    LX:{tau:0.65,rf:0.3,rw:0.6,rc:0.8,hwp:0.75},holes:[]}
 };
 const ROOM_DEFAULTS=JSON.parse(JSON.stringify(ROOMS));
 let ROOM_ID='valinhos', ROOM=ROOMS.valinhos;
-function saveRooms(){ROOM.P=Object.assign({},ROOM.P,pickP()); ROOM.LX=Object.assign({},LX); try{localStorage.setItem('insol-rooms-v1',JSON.stringify({id:ROOM_ID,rooms:{valinhos:{P:ROOMS.valinhos.P,LX:ROOMS.valinhos.LX,pick:ROOMS.valinhos.pick||null,holes:ROOMS.valinhos.holes},sp:{P:ROOMS.sp.P,LX:ROOMS.sp.LX,pick:ROOMS.sp.pick||null,holes:ROOMS.sp.holes}}}));}catch(_){}}
+function saveRooms(){ROOM.P=Object.assign({},ROOM.P,pickP()); ROOM.LX=Object.assign({},LX); try{localStorage.setItem('insol-rooms-v1',JSON.stringify({id:ROOM_ID,rooms:{valinhos:{P:ROOMS.valinhos.P,LX:ROOMS.valinhos.LX,pick:ROOMS.valinhos.pick||null,holes:ROOMS.valinhos.holes,desk:ROOMS.valinhos.desk},sp:{P:ROOMS.sp.P,LX:ROOMS.sp.LX,pick:ROOMS.sp.pick||null,holes:ROOMS.sp.holes,desk:ROOMS.sp.desk}}}));}catch(_){}}
 function pickP(){const o={};for(const k in ROOM_DEFAULTS[ROOM_ID].P) o[k]=P[k];return o;}
-function loadRooms(){try{const j=JSON.parse(localStorage.getItem('insol-rooms-v1')||'null'); if(!j)return; for(const k in j.rooms) if(ROOMS[k]){Object.assign(ROOMS[k].P,j.rooms[k].P);Object.assign(ROOMS[k].LX,j.rooms[k].LX);ROOMS[k].pick=j.rooms[k].pick||null; if(Array.isArray(j.rooms[k].holes)) ROOMS[k].holes=j.rooms[k].holes;}
+/* Configuração salva antes da sacada: o loft media a partir do vão externo e não tinha viga nem caixilho */
+function migrate(j){
+  const v=j.rooms.valinhos, l=j.rooms.sp;
+  if(v&&v.P&&v.P.balD===undefined){if(v.P.sill===1.1)delete v.P.sill; if(v.P.mull===0.05)delete v.P.mull;}
+  if(l&&l.P&&l.P.balD===undefined){const o=l.P; l.P={facade:o.facade,lat:o.lat,lon:o.lon}; if(o.obs>0)l.P.obs=o.obs; if(l.LX&&l.LX.tau===0.78)delete l.LX.tau;
+    if(l.pick){const d=l.pick.d-2.55,u=l.pick.u-0.386; l.pick=d>0&&u>0?{d,u}:null;}}
+}
+function loadRooms(){try{const j=JSON.parse(localStorage.getItem('insol-rooms-v1')||'null'); if(!j)return; migrate(j); for(const k in j.rooms) if(ROOMS[k]){if(j.rooms[k].desk)Object.assign(ROOMS[k].desk,j.rooms[k].desk);Object.assign(ROOMS[k].P,j.rooms[k].P);Object.assign(ROOMS[k].LX,j.rooms[k].LX);ROOMS[k].pick=j.rooms[k].pick||null; if(Array.isArray(j.rooms[k].holes)) ROOMS[k].holes=j.rooms[k].holes;}
   {const q=ROOMS.sp.P; if(q.facade===157.5) q.facade=175; if(q.lat===-23.6&&q.lon===-46.69){q.lat=-23.6; q.lon=-46.69;}} if(ROOMS[j.id]) ROOM_ID=j.id;}catch(_){}}
 function fillInputs(){
   const set=(id,v)=>{document.getElementById(id).value=+(+v).toFixed(4);};
   const p=ROOM.P,l=ROOM.LX;
   set('pW',p.W);set('pL',p.L);set('pWb',p.wb);set('pH',p.H);set('pWW',p.ww);set('pWOff',p.wOff);set('pWH',p.wh);set('pSill',p.sill);set('pMull',p.mull*100);set('pWallT',p.wallT*100);
   set('pOhD',p.ohD*100);set('pOhOff',p.ohOff*100);set('pFac',p.facade);set('pLat',p.lat);set('pLon',p.lon);set('pObs',p.obs);
+  set('pBalD',p.balD);set('pOa',p.oa);set('pOw',p.ow);set('pOz',p.oz); document.getElementById('fsBal').hidden=!ROOM.bal;
+  {const k=ROOM.desk; set('kD',k.d);set('kU',k.u);set('kL',k.l);set('kW',k.w);set('kZ',k.z);}
   set('pTau',l.tau*100);set('pRf',l.rf*100);set('pRw',l.rw*100);set('pRc',l.rc*100);set('pHwp',l.hwp);
   document.querySelectorAll('[data-leaf]').forEach(b=>b.classList.toggle('on',(b.dataset.v==='1')===!!p['close'+b.dataset.leaf]));
   document.querySelectorAll('.leaf,.leafnote').forEach(el=>el.hidden=!ROOM.leaves); document.getElementById('noLeaves').hidden=ROOM.leaves;
@@ -1126,7 +1220,7 @@ function fillInputs(){
   document.querySelectorAll('[data-room]').forEach(b=>{const on=b.dataset.room===ROOM_ID;b.classList.toggle('on',on);b.setAttribute('aria-selected',on);});
 }
 function selectRoom(id){
-  ROOM_ID=id; ROOM=ROOMS[id]; Object.assign(P,{closeL:false,closeR:false},ROOM.P); Object.assign(LX,ROOM.LX); PICK=ROOM.pick?{d:ROOM.pick.d,u:ROOM.pick.u}:null; HOLES=(ROOM.holes||[]).map(h=>({x:h.x,z:h.z}));
+  ROOM_ID=id; ROOM=ROOMS[id]; Object.assign(P,{closeL:false,closeR:false},ROOM.P); Object.assign(LX,ROOM.LX); PICK=ROOM.pick?{d:ROOM.pick.d,u:ROOM.pick.u}:null; HOLES=(ROOM.holes||[]).map(h=>({x:h.x,z:h.z})); DESK=ROOM.desk;
   fillInputs(); if(!readParams()) return;
   luxVer++; ANN=computeAnnual(); dayHeat=null; yearHeat=null; luxMapC=null; dayLuxC=null;
   if(!PICK&&state.metric==='pt'){state.metric='total'; document.getElementById('metric').value='total';}
