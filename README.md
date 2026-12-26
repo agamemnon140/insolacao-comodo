@@ -8,6 +8,7 @@ Simulador de sol direto e luz natural em dois cômodos: quarto com janela a lest
 - Folhas esquerda/direita fecháveis; medidas, beiral e orientação editáveis
 - Ponto escolhido no piso: luz natural, sol direto e horas de sol naquele ponto
 - Mesa do computador posicionada em cada cômodo: sol direto no tampo e no rosto, luz natural na mesa
+- Móveis do quarto (com/sem): arraste, gire e redimensione; fazem sombra e recebem sol
 - Sacada coberta no loft: vão externo, viga, pilares e a luz devolvida pelas superfícies dela
 - Furos na janela (câmara escura): trajeto do ponto de luz no piso e nas paredes ao longo do dia
 

@@ -24,7 +24,7 @@
   --sun:#ec8a06; --sun-ink:#9a5200; --sun-soft:rgba(236,138,6,.16);
   --floor:#e6e9ee; --wall-a:#d7dce4; --wall-b:#cdd3dd; --sky:#f6f8fb;
   --seq-0:#fdf0d5; --seq-1:#fcd892; --seq-2:#f8bb4f; --seq-3:#f09a22; --seq-4:#d9770c; --seq-5:#ad5609; --seq-6:#743806;
-  --lx-1:#6da7ec; --lx-2:#2a78d6; --lx-3:#104281; --pick:#c2185b; --pick-soft:rgba(194,24,91,.16); --h-1:#6d28d9; --h-2:#0e8a7c; --h-3:#b4235a; --h-4:#1d4ed8;
+  --lx-1:#6da7ec; --lx-2:#2a78d6; --lx-3:#104281; --fu-t:#f7f8fa; --fu-a:#bcc4d1; --fu-b:#a9b2c1; --pick:#c2185b; --pick-soft:rgba(194,24,91,.16); --h-1:#6d28d9; --h-2:#0e8a7c; --h-3:#b4235a; --h-4:#1d4ed8;
   --font-display:"IBM Plex Sans Condensed","IBM Plex Sans",system-ui,sans-serif;
   --font-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
   --font-mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
@@ -36,7 +36,7 @@
     --sun:#f6a623; --sun-ink:#fbc366; --sun-soft:rgba(246,166,35,.16);
     --floor:#2a3039; --wall-a:#323943; --wall-b:#39414c; --sky:#1d222a;
     --seq-0:#3b2810; --seq-1:#68420f; --seq-2:#985f0f; --seq-3:#c97f12; --seq-4:#eda02b; --seq-5:#fbc366; --seq-6:#ffe3a8;
-    --lx-1:#cde2fb; --lx-2:#6da7ec; --lx-3:#3987e5; --pick:#f06292; --pick-soft:rgba(240,98,146,.2); --h-1:#a78bfa; --h-2:#2dd4bf; --h-3:#f472b6; --h-4:#60a5fa;
+    --lx-1:#cde2fb; --lx-2:#6da7ec; --lx-3:#3987e5; --fu-t:#56606e; --fu-a:#434c59; --fu-b:#3a424e; --pick:#f06292; --pick-soft:rgba(240,98,146,.2); --h-1:#a78bfa; --h-2:#2dd4bf; --h-3:#f472b6; --h-4:#60a5fa;
     color-scheme:dark;
   }
 }
@@ -45,7 +45,7 @@
   --sun:#f6a623; --sun-ink:#fbc366; --sun-soft:rgba(246,166,35,.16);
   --floor:#2a3039; --wall-a:#323943; --wall-b:#39414c; --sky:#1d222a;
   --seq-0:#3b2810; --seq-1:#68420f; --seq-2:#985f0f; --seq-3:#c97f12; --seq-4:#eda02b; --seq-5:#fbc366; --seq-6:#ffe3a8;
-  --lx-1:#cde2fb; --lx-2:#6da7ec; --lx-3:#3987e5; --pick:#f06292; --pick-soft:rgba(240,98,146,.2); --h-1:#a78bfa; --h-2:#2dd4bf; --h-3:#f472b6; --h-4:#60a5fa;
+  --lx-1:#cde2fb; --lx-2:#6da7ec; --lx-3:#3987e5; --fu-t:#56606e; --fu-a:#434c59; --fu-b:#3a424e; --pick:#f06292; --pick-soft:rgba(240,98,146,.2); --h-1:#a78bfa; --h-2:#2dd4bf; --h-3:#f472b6; --h-4:#60a5fa;
   color-scheme:dark;
 }
 *{box-sizing:border-box}
@@ -125,6 +125,12 @@ header .sub{flex-basis:100%}
 .pickbar .dot{display:inline-block;width:12px;height:12px;border-radius:50%;border:2px solid var(--pick);box-shadow:inset 0 0 0 2px var(--surface),inset 0 0 0 6px var(--pick);vertical-align:-2px;margin-right:6px}
 .pickbar b{font-weight:600;color:var(--ink)}
 #cPlan{cursor:crosshair}
+.furnbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:13px;color:var(--ink-2);padding:0 2px}
+.furnbar[hidden],.furnrow[hidden]{display:none}
+.furnbar b{font-weight:600;color:var(--ink)}
+.furnbar label{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--ink-3)}
+.furnbar input{width:64px}
+.furnbar .sw{display:inline-block;width:12px;height:12px;border-radius:3px;border:2px solid var(--h-4);vertical-align:-2px;margin-right:6px}
 .lxleg i.pband{width:14px;height:10px;border-radius:2px;background:var(--pick-soft);border:1px solid var(--pick)}
 .holes{display:grid;gap:8px;border-top:1px solid var(--line);padding-top:14px}
 .holes .lt{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
@@ -255,7 +261,7 @@ header .sub{flex-basis:100%}
         </fieldset>
         <fieldset>
           <legend>Mesa do computador</legend>
-          <div class="f"><label for="kD">Da janela à mesa, m</label><input id="kD" type="number" step="0.05" min="0" value="1"></div>
+          <div class="f"><label for="kD">Da janela à mesa, m<span class="est">foto</span></label><input id="kD" type="number" step="0.05" min="0" value="1.55"></div>
           <div class="f"><label for="kU">Do canto esquerdo à mesa, m<span class="est">foto</span></label><input id="kU" type="number" step="0.05" min="0" value="0.87"></div>
           <div class="f"><label for="kL">Comprimento, m<span class="est">foto</span></label><input id="kL" type="number" step="0.05" min="0.3" value="1"></div>
           <div class="f"><label for="kW">Largura, m<span class="est">foto</span></label><input id="kW" type="number" step="0.05" min="0.3" value="0.6"></div>
@@ -329,6 +335,13 @@ header .sub{flex-basis:100%}
           <button type="button" data-sky="overcast">Nublado</button>
         </div>
       </div>
+      <div class="row furnrow" id="furnRow">
+        <span class="hint">Móveis</span>
+        <div class="seg" role="group" aria-label="Mostrar os móveis">
+          <button type="button" data-furn="1" class="on">Com</button>
+          <button type="button" data-furn="0">Sem</button>
+        </div>
+      </div>
       <div class="legend" id="planLegend"></div>
     </div>
     <div class="views" id="views">
@@ -337,10 +350,11 @@ header .sub{flex-basis:100%}
         <div class="cvw"><canvas id="c3d" aria-label="Vista 3D do cômodo com a mancha de sol"></canvas></div>
       </div>
       <div class="card vplan">
-        <div class="vhead"><h2>Planta rebatida</h2><span class="hint">Paredes abertas para fora · toque no piso para escolher um ponto</span></div>
+        <div class="vhead"><h2 id="planTitle">Planta rebatida</h2><span class="hint"><span id="planHint">Paredes abertas para fora · toque no piso para escolher um ponto</span> <button type="button" id="bZoom" class="mini">Ampliar piso</button></span></div>
         <div class="cvw"><canvas id="cPlan" aria-label="Planta do cômodo com paredes rebatidas"></canvas></div>
       </div>
     </div>
+    <div class="furnbar" id="furnBar" hidden></div>
     <div class="pickbar" id="pickBar"></div>
     <div class="holebar" id="holeBar" hidden></div>
 
@@ -367,7 +381,7 @@ header .sub{flex-basis:100%}
       </div>
       <div class="cvw"><canvas id="cHeat" aria-label="Mapa anual de insolação por dia e hora"></canvas></div>
       <div class="legend" id="heatLegend"></div>
-      <div class="hint" style="margin-top:4px">Toque ou clique no mapa para ir até aquele dia e horário. Faixa cinza = sem sol direto.</div>
+      <div class="hint" style="margin-top:4px">Toque ou clique no mapa para ir até aquele dia e horário. Faixa cinza = sem sol direto. O mapa e as séries do ano medem o sol que entra pela janela, sem descontar a sombra dos móveis.</div>
     </div>
 
     <div class="charts">
@@ -381,10 +395,11 @@ header .sub{flex-basis:100%}
         <li>Posição do sol pelo algoritmo da NOAA (com refração atmosférica), fuso UTC−3 sem horário de verão.</li>
         <li>A janela vira uma abertura efetiva: o recorte da espessura da parede (laterais, verga) e a sombra do beiral reduzem a área por onde o sol passa. O montante central das duas folhas faz uma faixa de sombra, e uma folha marcada como fechada bloqueia o sol na sua metade.</li>
         <li>Essa abertura é projetada na direção dos raios e recortada contra piso, parede do fundo e paredes laterais. As áreas são exatas para essa geometria.</li>
-        <li>Os prédios à frente entram como um horizonte uniforme: abaixo da altura angular informada não passa sol, e o céu é trocado por fachadas iluminadas. O cômodo é tratado como um trapézio sem divisórias internas (móveis, armários e paredes baixas não fazem sombra).</li>
+        <li>Os prédios à frente entram como um horizonte uniforme: abaixo da altura angular informada não passa sol, e o céu é trocado por fachadas iluminadas. O cômodo é tratado como um trapézio sem divisórias internas (armários embutidos e paredes baixas não fazem sombra).</li>
         <li>O beiral é tratado como contínuo ao longo da fachada. Medidas marcadas como estimadas não vieram de projeto e podem ser editadas.</li>
         <li>Loft: a janela interna fica atrás de uma sacada coberta. Sol e céu precisam passar também pelo vão externo, entre os pilares e sob a viga. Teto, piso e paredes da sacada devolvem parte da luz, tratada como um brilho médio uniforme. A transmissão do vidro já desconta o caixilho. As medidas da sacada foram estimadas pela perspectiva de uma foto e podem ter uns 15% de erro.</li>
-        <li>Mesa do computador: tampo a 0,75 m e rosto na altura informada. O sol é testado no tampo inteiro e no ponto do rosto. A mesa, a cadeira e o monitor não fazem sombra no cômodo.</li>
+        <li>Mesa do computador: tampo a 0,75 m e rosto na altura informada. O sol é testado no tampo inteiro e no ponto do rosto. No loft, a mesa não faz sombra no cômodo.</li>
+        <li>Móveis do quarto: cada um é uma ou mais caixas, com posição e medidas tiradas de uma foto (erro de uns 10 cm). Eles fazem sombra no piso, nas paredes e uns nos outros, e recebem sol no tampo e nas laterais. O encosto da cadeira é tratado como cheio. A luz natural difusa não considera os móveis.</li>
         <li>Luz natural: céu padrão CIE (limpo ou encoberto) com iluminâncias externas do IES. A parcela do céu é integrada ponto a ponto pela abertura (com recorte da parede e do beiral); a luz refletida é calculada por radiosidade entre cerca de 200 trechos de piso, teto e paredes, com transmissão do vidro e refletâncias editáveis. Referências: 300 lx é confortável para leitura; 100 lx já parece penumbra.</li>
         <li>Ponto escolhido: toque no piso para medir a luz natural na altura do plano de leitura naquele ponto. O sol direto no ponto é testado raio a raio pela abertura, com parede, beiral, montante e folhas fechadas.</li>
         <li>Furos: cada furo é tratado como um ponto na face interna da janela. O raio de sol que passa por ele (se a parede e o beiral deixarem) é seguido até o piso ou uma parede; a linha mostra onde cai o ponto de luz ao longo do dia. O ponto é uma pequena imagem do sol: cerca de 1 cm por metro de distância, mais o tamanho do furo, esticado quando o sol está baixo.</li>
@@ -547,8 +562,82 @@ function computeAnnual(){
   if(r0>r1){r0=0;r1=ROWS-1;} else {r0=Math.max(0,r0-6); r1=Math.min(ROWS-1,r1+6);}
   return {total,floor,power,days,r0,r1,lr0:Math.max(0,lr0-2),lr1:Math.min(ROWS-1,lr1+2)};
 }
+/* ---------- Móveis ----------
+ Caixas alinhadas às paredes. l = extensão em d, w = extensão em u, h = altura, r = giros de 90°.
+ As peças são descritas na posição sem giro (x ao longo de d, y ao longo de u) e giradas depois. */
+const FURN={cama:{n:'cama',h:[0.3,1]},criado:{n:'criado-mudo',h:[0.2,1.5]},gaveteiro:{n:'gaveteiro',h:[0.3,2.4]},cadeira:{n:'cadeira',h:[0.5,1.3]},mesa:{n:'mesa'}};
+const FACES4=['u','d','U','D'];
+let FV=0, SEL=null, boxC=null;
+const furnOn=()=>!!ROOM.furn&&ROOM.furnOn!==false;
+const deskOn=()=>!ROOM.furn||furnOn();
+const deskItem=()=>({k:'mesa',d:DESK.d,u:DESK.u,l:DESK.l,w:DESK.w,h:DESK_Z,r:Math.max(0,FACES4.indexOf(DESK.face))});
+function furnItems(){return furnOn()?ROOM.furn.concat([deskItem()]):[];}
+const furnItem=k=>furnItems().find(i=>i.k===k)||null;
+function rotXY(it,x,y){const L0=it.r%2?it.w:it.l, W0=it.r%2?it.l:it.w; const q=it.r===0?[x,y]:it.r===1?[W0-y,x]:it.r===2?[L0-x,W0-y]:[y,L0-x]; return [it.d+q[0],it.u+q[1]];}
+function furnParts(it){
+  const L=it.r%2?it.w:it.l, W=it.r%2?it.l:it.w, h=it.h;
+  if(it.k==='cama') return [[0,0,0.3,0.05,W,h+0.35],[0.05,0,0.2,L,W,h]];
+  if(it.k==='cadeira') return [[0,0,0.42,L,W-0.04,0.46],[0,W-0.04,0.42,L,W,h]];
+  if(it.k==='mesa'){const c=Math.min(0.34,L*0.4), m=Math.min(0.6,L); return [[0,0,h-0.04,L,W,h],[L-c,0,0,L,W,h-0.04],[0,W*0.62,h+0.05,m,W*0.62+0.04,h+0.38]];}
+  return [[0,0,0,L,W,h]];
+}
+function boxes(){
+  if(!furnOn()) return [];
+  if(boxC&&boxC.key===FV) return boxC.b;
+  const b=[]; for(const it of furnItems()) furnParts(it).forEach((q,i)=>{const A=rotXY(it,q[0],q[1]), B=rotXY(it,q[3],q[4]);
+    b.push({k:it.k,part:i,lo:[Math.min(A[0],B[0]),Math.min(A[1],B[1]),q[2]],hi:[Math.max(A[0],B[0]),Math.max(A[1],B[1]),q[5]]});});
+  boxC={key:FV,b}; return b;
+}
+function hull2(p){p=p.slice().sort((a,b)=>a[0]-b[0]||a[1]-b[1]); const cr=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]);
+  const half=q=>{const h=[]; for(const x of q){while(h.length>1&&cr(h[h.length-2],h[h.length-1],x)<=1e-12)h.pop(); h.push(x);} h.pop(); return h;}; return half(p).concat(half(p.reverse()));}
+function cutHalf(p,A,B,sg){const o=[], f=q=>sg*((B[0]-A[0])*(q[1]-A[1])-(B[1]-A[1])*(q[0]-A[0]));
+  for(let i=0;i<p.length;i++){const a=p[i],b=p[(i+1)%p.length],x=f(a),y=f(b); if(x>=0)o.push(a); if((x>=0)!==(y>=0)){const t=x/(x-y);o.push([a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t]);}} return o;}
+/* polígono convexo menos polígono convexo: devolve pedaços convexos sem sobreposição */
+function minusConvex(p,c){
+  const sg=Math.sign(polyArea(c)); if(!sg) return [p]; const q=clipConvex(p,c); if(q.length<3||Math.abs(polyArea(q))<1e-7) return [p];
+  const out=[]; let rest=p; for(let i=0;i<c.length&&rest.length>2;i++){const A=c[i],B=c[(i+1)%c.length], o=cutHalf(rest,A,B,-sg); if(o.length>2&&Math.abs(polyArea(o))>1e-7) out.push(o); rest=cutHalf(rest,A,B,sg);} return out;
+}
+const corners8=(lo,hi)=>{const o=[];for(let i=0;i<8;i++)o.push([i&1?hi[0]:lo[0],i&2?hi[1]:lo[1],i&4?hi[2]:lo[2]]);return o;};
+function castOff(polys,occ,to){for(const b of occ){if(!polys.length)break; const c=hull2(corners8(b.lo,b.hi).map(to)); if(c.length<3)continue; const n=[]; for(const p of polys) for(const x of minusConvex(p,c)) n.push(x); polys=n;} return polys;}
+/* sol numa face do móvel: ax 2 = tampo, 0 = face voltada para a janela, 1 = lateral. Coordenadas: [d,u], [u,z] ou [d,z] */
+function litFace(e,bs,b,ax){
+  const s=e.s, v=[s.Ef,s.Nr,-s.U]; if(ax===1&&Math.abs(s.Nr)<1e-4) return null;
+  const val=ax===2?b.hi[2]:ax===0?b.lo[0]:s.Nr<0?b.hi[1]:b.lo[1], ij=ax===2?[0,1]:ax===0?[1,2]:[0,2];
+  const to=p=>{const t=(val-p[ax])/v[ax]; return [p[ij[0]]+v[ij[0]]*t,p[ij[1]]+v[ij[1]]*t];};
+  let polys=[];
+  for(const q of e.rects){let [a,c,z0,z1]=[q.u0,q.u1,q.z0,q.z1]; if(ax===2)z0=Math.max(z0,val); if(ax===1){if(s.Nr<0)a=Math.max(a,val);else c=Math.min(c,val);} if(c-a<1e-6||z1-z0<1e-6)continue;
+    const p=clipRect([[0,a,z0],[0,c,z0],[0,c,z1],[0,a,z1]].map(to),b.lo[ij[0]],b.lo[ij[1]],b.hi[ij[0]],b.hi[ij[1]]); if(p.length>2&&Math.abs(polyArea(p))>1e-6)polys.push(p);}
+  if(!polys.length) return {ax,val,ij,p:polys};
+  const occ=[]; for(const o of bs){if(o===b)continue; const lo=o.lo.slice(),hi=o.hi.slice(); if(v[ax]>0)hi[ax]=Math.min(hi[ax],val);else lo[ax]=Math.max(lo[ax],val); if(hi[ax]-lo[ax]>1e-6)occ.push({lo,hi});}
+  return {ax,val,ij,p:castOff(polys,occ,to)};
+}
+/* desconta a sombra dos móveis e calcula o sol sobre eles */
+function shade(e,topsOnly){
+  const bs=boxes(); if(!bs.length||!e.rects.length) return e;
+  const s=e.s, pt={}, ar={}; let tot=0, depth=0, fa=0;
+  for(const k in e.pt){let to;
+    if(!e.pt[k].length){pt[k]=[];ar[k]=0;continue;}
+    if(k==='floor') to=p=>[p[0]+s.Ef*p[2]/s.U,p[1]+s.Nr*p[2]/s.U];
+    else {const wl=RG.walls[k], od=wl.o[0]*s.Ef+wl.o[1]*s.Nr; to=p=>{const h=(wl.o[0]*(wl.a[0]-p[0])+wl.o[1]*(wl.a[1]-p[1]))/od; return [(p[0]+s.Ef*h-wl.a[0])*wl.e[0]+(p[1]+s.Nr*h-wl.a[1])*wl.e[1],p[2]-s.U*h];};}
+    pt[k]=castOff(e.pt[k],bs,to); ar[k]=pt[k].reduce((a,p)=>a+Math.abs(polyArea(p)),0); tot+=ar[k];}
+  for(const p of pt.floor) for(const q of p) depth=Math.max(depth,q[0]);
+  const lit=bs.map(b=>(topsOnly?[2]:[2,0,1]).map(ax=>litFace(e,bs,b,ax)).filter(Boolean));
+  for(const L of lit) for(const f of L) for(const p of f.p) fa+=Math.abs(polyArea(p));
+  return Object.assign({},e,{pt,ar,tot,depth,lit,fa});
+}
+/* primeira caixa atingida por p + t·v, com 0 < t < tm */
+function rayBox(p,v,tm){let best=null; for(const b of boxes()){let a=1e-6,c=tm; for(let i=0;i<3&&a<c;i++){if(Math.abs(v[i])<1e-12){if(p[i]<b.lo[i]||p[i]>b.hi[i])a=c+1;continue;} let x=(b.lo[i]-p[i])/v[i],y=(b.hi[i]-p[i])/v[i]; if(x>y)[x,y]=[y,x]; a=Math.max(a,x); c=Math.min(c,y);} if(a<c&&(!best||a<best.t)) best={t:a,b};} return best;}
+let furnDayC=null;
+function furnDay(k,doy){
+  const key=[k,doy,luxVer,FV,JSON.stringify([ROOM.furn,DESK])].join('|'); if(furnDayC&&furnDayC.key===key) return furnDayC;
+  const bs=boxes(); let a=null,b=null,n=0;
+  for(let r=0;r<ROWS;r++){const m=T0+r*STEP, e=evalAt(doy,m); if(!e.rects.length)continue; let x=0; bs.forEach(q=>{if(q.k===k) for(const ax of [2,0,1]){const f=litFace(e,bs,q,ax); if(f) for(const p of f.p)x+=Math.abs(polyArea(p));}}); if(x>0.002){if(a===null)a=m;b=m;n++;}}
+  furnDayC={key,first:a,last:b,h:n*STEP/60}; return furnDayC;
+}
+
 /* Acúmulo de minutos de sol por célula de 5 cm em cada superfície */
-function newGrids(){const D=FACE_DIM(),g={};for(const k in D){const nx=Math.round(D[k][0]/CELL),ny=Math.round(D[k][1]/CELL);g[k]={nx,ny,a:new Float32Array(nx*ny)};}return g;}
+function newGrids(){const D=FACE_DIM(),g={};for(const k in D){const nx=Math.round(D[k][0]/CELL),ny=Math.round(D[k][1]/CELL);g[k]={nx,ny,a:new Float32Array(nx*ny)};} boxes().forEach((b,i)=>{const nx=Math.ceil((b.hi[0]-b.lo[0])/CELL-1e-6),ny=Math.ceil((b.hi[1]-b.lo[1])/CELL-1e-6);g['t'+i]={nx,ny,a:new Float32Array(nx*ny),b};}); return g;}
+function litPt(e){const q=shade(e,true); if(!q.lit) return q.pt; const o=Object.assign({},q.pt), bs=boxes(); q.lit.forEach((L,i)=>{if(L[0].p.length) o['t'+i]=L[0].p.map(p=>p.map(c=>[c[0]-bs[i].lo[0],c[1]-bs[i].lo[1]]));}); return o;}
 function inConvex(p,x,y,sg){for(let i=0;i<p.length;i++){const A=p[i],B=p[(i+1)%p.length];if(sg*((B[0]-A[0])*(y-A[1])-(B[1]-A[1])*(x-A[0]))<-1e-12)return false;}return true;}
 function accumulate(g,pt,w){
   for(const k in pt){const G=g[k];
@@ -563,13 +652,13 @@ function accumulate(g,pt,w){
 function getDayHeat(doy){
   if(dayHeat&&dayHeatKey===doy) return dayHeat;
   const g=newGrids(), st=2;
-  for(let m=T0;m<T1;m+=st){const e=evalAt(doy,m+st/2); if(e.tot>0) accumulate(g,e.pt,st/60);}
+  for(let m=T0;m<T1;m+=st){const e=evalAt(doy,m+st/2); if(e.tot>0) accumulate(g,litPt(e),st/60);}
   dayHeat=g; dayHeatKey=doy; return g;
 }
 function getYearHeat(){
   if(yearHeat) return yearHeat;
   const g=newGrids(), st=10;
-  for(let d=1;d<=NDAYS;d++) for(let m=T0;m<T1;m+=st){const e=evalAt(d,m+st/2); if(e.tot>0) accumulate(g,e.pt,st/60);}
+  for(let d=1;d<=NDAYS;d++) for(let m=T0;m<T1;m+=st){const e=evalAt(d,m+st/2); if(e.tot>0) accumulate(g,litPt(e),st/60);}
   yearHeat=g; return g;
 }
 
@@ -627,7 +716,8 @@ function invertM(M,n){const A=Float64Array.from(M),I=new Float64Array(n*n);for(l
     for(let r=0;r<n;r++){if(r===c)continue;const f=A[r*n+c];if(f===0)continue;for(let k=0;k<n;k++){A[r*n+k]-=f*A[c*n+k];I[r*n+k]-=f*I[c*n+k];}}}
   return I;}
 function buildRad(){
-  const key=JSON.stringify([P,LX,ROOM_ID]); if(RAD&&RAD.key===key) return RAD;
+  const key=JSON.stringify([P,LX,ROOM_ID]); const rk=JSON.stringify(refPts());
+  if(RAD&&RAD.key===key){if(RAD.rk!==rk){RAD.wRef=refPts().map(r=>RAD.wFor(r[1],r[2],LX.hwp)); RAD.uRef=RAD.wRef.map(RAD.uOf); RAD.rk=rk;} return RAD;}
   const H=P.H, Atot=2*RG.area+RG.perim*H, h=clamp(Math.sqrt(Atot/220),0.25,1.2), pt=[];
   const nx=Math.max(1,Math.round(RG.L/h)), ny=Math.max(1,Math.round(RG.W/h)), dx=RG.L/nx, dy=RG.W/ny;
   for(let i=0;i<nx;i++)for(let j=0;j<ny;j++){const pc=clipConvex([[i*dx,j*dy],[(i+1)*dx,j*dy],[(i+1)*dx,(j+1)*dy],[i*dx,(j+1)*dy]],RG.floor), A=Math.abs(polyArea(pc)); if(A<1e-3)continue;
@@ -660,7 +750,7 @@ function buildRad(){
   const wRef=refPts().map(r=>wFor(r[1],r[2],LX.hwp));
   const uOf=w=>{const u=new Float64Array(218);for(let i=0;i<n;i++){const wi=w[i];if(!wi)continue;const o=i*218;for(let c=0;c<218;c++)u[c]+=wi*V[o+c];}return u;};
   const uRef=wRef.map(uOf);
-  RAD={key,pt,n,T,V,K,mg,wRef,uRef,byFace,wFor,uOf}; return RAD;
+  RAD={key,rk,pt,n,T,V,K,mg,wRef,uRef,byFace,wFor,uOf}; return RAD;
 }
 function sunE0(st,R){
   const out=[]; const s=st.s; if(st.Edn<=0||st.sp.alt<=P.obs||s.Ef<=5e-4||s.U<=0) return out;
@@ -684,7 +774,7 @@ function sunHits(sp,s,G,d,u,z){
   if(sp.alt<=Math.max(0,P.obs)||s.Ef<=5e-4||s.U<=0) return false;
   const t=d/s.Ef, ui=u-s.Nr*t, zi=z+s.U*t;
   if(zi<G.z0||zi>G.z1||!G.segs.some(q=>ui>=q[0]&&ui<=q[1])) return false;
-  return passOut(G,ui,zi,s.Ef,-s.Nr,s.U);
+  return passOut(G,ui,zi,s.Ef,-s.Nr,s.U)&&!rayBox([d,u,z],[-s.Ef,-s.Nr,s.U],t);
 }
 function directAt(st,G,d,u,z){return st.Edn>0&&sunHits(st.sp,st.s,G,d,u,z)?LX.tau*st.Edn*st.s.U:0;}
 /* ---------- Furos (câmara escura) ---------- */
@@ -697,13 +787,14 @@ function holeSpot(sp,s,G,hu,hz){
   if(!passOut(G,hu,hz,s.Ef,-s.Nr,s.U)) return null;
   let t=hz/s.U, face='floor';
   for(const k of ['back','left','right']){const th=wallHit(RG.walls[k],s,hu); if(th!==null&&th>0&&th<t){t=th;face=k;}}
+  const fb=rayBox([0,hu,hz],[s.Ef,s.Nr,-s.U],t); if(fb){t=fb.t;face='furn';}
   const d=s.Ef*t, u=hu+s.Nr*t, z=hz-s.U*t;
-  let x=d,y=u; if(face!=='floor'){const wl=RG.walls[face]; x=(d-wl.a[0])*wl.e[0]+(u-wl.a[1])*wl.e[1]; y=z;}
-  return {face,x,y,p:[d,u,z],dist:t};
+  let x=d,y=u; if(face!=='floor'&&face!=='furn'){const wl=RG.walls[face]; x=(d-wl.a[0])*wl.e[0]+(u-wl.a[1])*wl.e[1]; y=z;}
+  return {face,x,y,p:[d,u,z],dist:t,k:fb?fb.b.k:null};
 }
 let holeDayC=null;
 function getHoleDay(doy){
-  const key=luxVer+'|'+doy+'|'+holesKey(); if(holeDayC&&holeDayC.key===key) return holeDayC;
+  const key=luxVer+'|'+FV+'|'+doy+'|'+holesKey(); if(holeDayC&&holeDayC.key===key) return holeDayC;
   const G=winGeo(), tr=HOLES.map(()=>[]), st=2;
   for(let m=T0;m<=T1;m+=st){const sp=sunPos(doy,m), s=sp.alt>0?sunLocal(sp.alt,sp.az):null;
     HOLES.forEach((h,i)=>{const [hu,hz]=holeAbs(h); tr[i].push({m,sp:s?holeSpot(sp,s,G,hu,hz):null});});}
@@ -711,7 +802,7 @@ function getHoleDay(doy){
   holeDayC={key,tr,info}; return holeDayC;
 }
 const FACE_PT={floor:'piso',back:'parede do fundo',left:'parede esquerda',right:'parede direita'};
-function spotText(q){if(!q) return 'sem sol no furo agora'; if(q.face==='floor') return 'agora no piso, a '+nf(q.p[0])+' m da janela'; const N=faceNames(); return 'agora na '+(q.face==='back'?'parede do fundo':N[q.face].replace('Parede','parede'))+', a '+nf(q.p[2])+' m do piso';}
+function spotText(q){if(!q) return 'sem sol no furo agora'; if(q.face==='floor') return 'agora no piso, a '+nf(q.p[0])+' m da janela'; if(q.face==='furn') return 'agora no móvel: '+FURN[q.k].n+', a '+nf(q.p[2])+' m do piso'; const N=faceNames(); return 'agora na '+(q.face==='back'?'parede do fundo':N[q.face].replace('Parede','parede'))+', a '+nf(q.p[2])+' m do piso';}
 function holeBarUI(){
   const bar=document.getElementById('holeBar'); bar.hidden=state.mode!=='holes'; if(bar.hidden) return;
   if(!HOLES.length){bar.innerHTML='<span class="hint">Nenhum furo. Adicione furos na aba '+(ROOM.leaves?'Folhas':'Janela')+'.</span>'; return;}
@@ -735,19 +826,20 @@ const DESK_Z=0.75;
 let DESK=null;
 /* face: 'u' = sentado do lado esquerdo da mesa, olhando para a direita; 'd' = na ponta da mesa, olhando para a janela */
 function deskRect(){return [DESK.d,DESK.d+DESK.l,DESK.u,DESK.u+DESK.w];}
-function deskSeat(){return DESK.face==='u'?[DESK.d+0.4*DESK.l,DESK.u-0.3]:[DESK.d+DESK.l+0.12,DESK.u+DESK.w/2];}
+function deskSeat(){if(ROOM.furn){const it=deskItem(); return rotXY(it,0.4*(it.r%2?it.w:it.l),-0.3);} return DESK.face==='u'?[DESK.d+0.4*DESK.l,DESK.u-0.3]:[DESK.d+DESK.l+0.12,DESK.u+DESK.w/2];}
 function deskLit(e){
   const [a,b,c,d]=deskRect(), s=e.s, out=[];
   for(const q of e.rects){const z0=Math.max(q.z0,DESK_Z); if(q.z1<=z0) continue;
     const p=clipRect([[q.u0,z0],[q.u1,z0],[q.u1,q.z1],[q.u0,q.z1]].map(([u,z])=>[s.Ef*(z-DESK_Z)/s.U,u+s.Nr*(z-DESK_Z)/s.U]),a,c,b,d); if(p.length>=3&&Math.abs(polyArea(p))>1e-4) out.push(p);}
   return out;
 }
+function deskTopLit(e){const bs=boxes(), b=bs.find(q=>q.k==='mesa'&&q.part===0); return b?litFace(e,bs,b,2).p.length>0:deskLit(e).length>0;}
 let deskDayC=null, deskDayKey='';
 function getDeskDay(doy){
-  const key=luxVer+'|'+doy+'|'+JSON.stringify([P,DESK]); if(deskDayC&&deskDayKey===key) return deskDayC;
+  const key=luxVer+'|'+FV+'|'+doy+'|'+JSON.stringify([P,DESK,ROOM.furn]); if(deskDayC&&deskDayKey===key) return deskDayC;
   const G=winGeo(), [sd,su]=deskSeat(), o={t:[null,null,0],f:[null,null,0]};
   const add=(q,m)=>{if(q[0]===null)q[0]=m; q[1]=m; q[2]+=STEP/60;};
-  for(let r=0;r<ROWS;r++){const m=T0+r*STEP, e=evalAt(doy,m); if(!e.rects.length) continue; if(deskLit(e).length) add(o.t,m); if(sunHits(e.sp,e.s,G,sd,su,DESK.z)) add(o.f,m);}
+  for(let r=0;r<ROWS;r++){const m=T0+r*STEP, e=evalAt(doy,m); if(!e.rects.length) continue; if(deskTopLit(e)) add(o.t,m); if(sunHits(e.sp,e.s,G,sd,su,DESK.z)) add(o.f,m);}
   deskDayC=o; deskDayKey=key; return o;
 }
 function readDesk(){
@@ -763,7 +855,7 @@ function pickW(R){if(!PICK)return null; const k=pickKey(); if(!R.pk||R.pk.k!==k)
 function allW(R){const p=pickW(R); return p?R.wRef.concat([p.w]):R.wRef;}
 let ptAnnC=null;
 function getPtAnn(){
-  if(!PICK) return null; const key=luxVer+'|'+pickKey(); if(ptAnnC&&ptAnnC.key===key) return ptAnnC;
+  if(!PICK) return null; const key=luxVer+'|'+FV+'|'+pickKey(); if(ptAnnC&&ptAnnC.key===key) return ptAnnC;
   const G=winGeo(), irr=new Float32Array(NDAYS*ROWS), days=[];
   for(let d=1;d<=NDAYS;d++){let cnt=0,first=null,last=null;
     for(let r=ANN.lr0;r<=ANN.lr1;r++){const m=T0+r*STEP, sp=sunPos(d,m); if(sp.alt<=0)continue; const s=sunLocal(sp.alt,sp.az);
@@ -791,7 +883,7 @@ function refPts(){
   const dk=['mesa do computador',DESK.d+DESK.l/2,DESK.u+DESK.w/2];
   if(ROOM.refs) return ROOM.refs.map(r=>r[0]===dk[0]?dk:r).filter(r=>r[1]<P.L&&inFloor(r[1],r[2]));
   const wc=P.wOff+P.ww/2, at=d=>Math.max(wc,leftU(d)+0.3);
-  return [['perto da janela',Math.min(1,P.L/4)],['centro',P.L/2],['fundo',Math.max(P.L/2,P.L-0.5)]].map(([n,d])=>[n,d,at(d)]).concat([dk]);
+  return [['perto da janela',Math.min(1,P.L/4)],['centro',P.L/2],['fundo',Math.max(P.L/2,P.L-0.5)]].map(([n,d])=>[n,d,at(d)]).concat(deskOn()?[dk]:[]);
 }
 const smpStep=n=>{const G=winGeo(),A=G.segs.reduce((a,q)=>a+(q[1]-q[0]),0)*(G.z1-G.z0);return Math.max(0.1,Math.sqrt(A/n));};
 function luxPoints(doy,minute,step){
@@ -801,7 +893,7 @@ function luxPoints(doy,minute,step){
 }
 let luxMapC=null, luxMapKey='';
 function getLuxMap(){
-  const key=luxVer+'|'+state.doy+'|'+state.minute+'|'+SKY; if(luxMapC&&luxMapKey===key) return luxMapC;
+  const key=luxVer+'|'+FV+'|'+state.doy+'|'+state.minute+'|'+SKY; if(luxMapC&&luxMapKey===key) return luxMapC;
   const {c,nx,ny}=mapGrid(), a=new Float32Array(nx*ny).fill(-1), st=skyState(state.doy,state.minute);
   if(st){const R=buildRad(), G=winGeo(), smp=winSamples(G,smpStep(150)), E0=radE0(st,R), n=R.n;
     for(let i=0;i<nx;i++) for(let j=0;j<ny;j++){const d=Math.min((i+.5)*c,P.L-1e-3); let u=Math.min((j+.5)*c,P.W-1e-3); if(!inFloor(d,u)){const ul=leftU(d)+0.02; if((j+1)*c>ul&&inFloor(d,ul)) u=ul; else continue;}
@@ -811,7 +903,7 @@ function getLuxMap(){
 }
 let dayLuxC=null, dayLuxKey='';
 function getDayLux(doy){
-  const key=luxVer+'|'+doy+'|'+SKY+'|'+pickKey(); if(dayLuxC&&dayLuxKey===key) return dayLuxC;
+  const key=luxVer+'|'+FV+'|'+doy+'|'+SKY+'|'+pickKey(); if(dayLuxC&&dayLuxKey===key) return dayLuxC;
   const v=allPts().map(()=>[]), t=[], hit=[], G=winGeo();
   for(let r=0;r<ROWS;r++){const m=T0+r*STEP, p=luxPoints(doy,m); if(!p)continue; t.push(m); p.forEach((x,i)=>v[i].push(x));
     if(PICK){const sp=sunPos(doy,m); hit.push(sunHits(sp,sunLocal(sp.alt,sp.az),G,PICK.d,PICK.u,LX.hwp));}}
@@ -880,6 +972,7 @@ function draw3D(){
   g3d={cam,fwd,right,up,f,cx,cy,w,h};
   const path=pts=>{ctx.beginPath();pts.forEach((p,i)=>{const q=pr(p);i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]);});ctx.closePath();};
   const poly=(pts,fill,stroke,lw=1,dash)=>{path(pts);if(fill){ctx.fillStyle=fill;ctx.fill();}if(stroke){ctx.setLineDash(dash||[]);ctx.strokeStyle=stroke;ctx.lineWidth=lw;ctx.stroke();ctx.setLineDash([]);}};
+  const polys=(L,fill)=>{if(!L.length)return; ctx.beginPath(); for(const pts of L){pts.forEach((p,i)=>{const q=pr(p);i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]);});ctx.closePath();} ctx.fillStyle=fill; ctx.fill();};
   const line=(a,b,c,lw=1,dash)=>{const p=pr(a),q=pr(b);ctx.beginPath();ctx.moveTo(p[0],p[1]);ctx.lineTo(q[0],q[1]);ctx.setLineDash(dash||[]);ctx.strokeStyle=c;ctx.lineWidth=lw;ctx.stroke();ctx.setLineDash([]);};
   const cell=(to,x0,y0,dx,dy,fill)=>{const a=pr(to(x0,y0)),b=pr(to(x0+dx,y0)),c=pr(to(x0+dx,y0+dy)),d=pr(to(x0,y0+dy));ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.lineTo(c[0],c[1]);ctx.lineTo(d[0],d[1]);ctx.closePath();ctx.fillStyle=fill;ctx.fill();ctx.strokeStyle=fill;ctx.lineWidth=0.6;ctx.stroke();};
   const C={floor:css('--floor'),a:css('--wall-a'),b:css('--wall-b'),line:css('--line'),ink2:css('--ink-2'),ink3:css('--ink-3'),sun:css('--sun'),sky:css('--sky')};
@@ -909,7 +1002,7 @@ function draw3D(){
       ctx.restore();
     } else if(HT&&HT.g[fc.k]&&HT.max>0){const G=HT.g[fc.k];
       for(let i=0;i<G.nx;i++) for(let j=0;j<G.ny;j++){const val=G.a[i*G.ny+j]; if(val<=0)continue; cell(fc.to,i*CELL,j*CELL,CELL,CELL,ramp(val/HT.max));}
-    } else if(!HT&&!LM&&!HM&&E.pt[fc.k]) for(const p of E.pt[fc.k]) poly(p.map(q=>fc.to(q[0],q[1])),alpha(C.sun,0.9),null);
+    } else if(!HT&&!LM&&!HM&&E.pt[fc.k]) polys(E.pt[fc.k].map(p=>p.map(q=>fc.to(q[0],q[1]))),alpha(C.sun,0.9));
   }
   // janela, montante, beiral
   poly([[0,u0,z0],[0,u1,z0],[0,u1,z1],[0,u0,z1]],null,C.ink2,1.5);
@@ -920,10 +1013,25 @@ function draw3D(){
   if(P.ohD>0) poly([[-P.wallT,0,zo],[-P.wallT-P.ohD,0,zo],[-P.wallT-P.ohD,Wr,zo],[-P.wallT,Wr,zo]],alpha(C.ink2,0.35),C.ink2,1);
   if(!balBack) balcony();
   // mesa do computador, cadeira e altura do rosto
-  {const [a,b,c,d]=deskRect(), z=DESK_Z, leg=C.ink2, [sd_,su_]=deskSeat(), k=0.22;
-    for(const [x,y] of [[a,c],[a,d],[b,d],[b,c]]) line([x,y,0],[x,y,z],leg,1);
+  if(furnOn()){
+    // pintor: desenha primeiro a caixa que fica atrás
+    const bs=boxes(), n=bs.length, left=bs.map((_,i)=>i), T3=(f,q)=>{const p=[0,0,0];p[f.ax]=f.val;p[f.ij[0]]=q[0];p[f.ij[1]]=q[1];return p;};
+    const behind=(A,B)=>{for(let i=0;i<3;i++){if(A.hi[i]<=B.lo[i]+1e-6&&cam[i]>A.hi[i])return true; if(A.lo[i]>=B.hi[i]-1e-6&&cam[i]<A.lo[i])return true;}return false;};
+    const ord=[]; while(left.length){let j=left.findIndex(i=>left.every(o=>o===i||!behind(bs[o],bs[i])||behind(bs[i],bs[o]))); if(j<0)j=0; ord.push(left.splice(j,1)[0]);}
+    const op=LM?0.35:1, cT=alpha(css('--fu-t'),op), cA=alpha(css('--fu-a'),op), cB=alpha(css('--fu-b'),op), sel=css('--h-4');
+    for(const i of ord){const b=bs[i], on=SEL===b.k, st=on?sel:C.ink2, lw=on?1.8:0.9;
+      if(b.k==='cadeira'&&b.part===0||b.k==='cama'&&b.part===1||b.k==='mesa'&&b.part===0){for(const x of [b.lo[0]+0.02,b.hi[0]-0.02]) for(const y of [b.lo[1]+0.02,b.hi[1]-0.02]) line([x,y,0],[x,y,b.lo[2]],C.ink2,1.5);}
+      for(const ax of [0,1,2]){const hi=cam[ax]>b.hi[ax], lo=cam[ax]<b.lo[ax]; if(!hi&&!lo)continue; const val=hi?b.hi[ax]:b.lo[ax], ij=ax===2?[0,1]:ax===0?[1,2]:[0,2], f={ax,val,ij}, l=b.lo,h=b.hi;
+        const Q=[[l[ij[0]],l[ij[1]]],[h[ij[0]],l[ij[1]]],[h[ij[0]],h[ij[1]]],[l[ij[0]],h[ij[1]]]].map(q=>T3(f,q));
+        poly(Q,ax===2?cT:ax===0?cA:cB,null);
+        if(HT&&ax===2&&hi&&HT.g['t'+i]&&HT.max>0){const G=HT.g['t'+i]; for(let x=0;x<G.nx;x++)for(let y=0;y<G.ny;y++){const v=G.a[x*G.ny+y]; if(v>0)cell((p,q)=>[l[0]+p,l[1]+q,h[2]],x*CELL,y*CELL,Math.min(CELL,h[0]-l[0]-x*CELL),Math.min(CELL,h[1]-l[1]-y*CELL),ramp(v/HT.max));}}
+        if(!HT&&!LM&&!HM&&E.lit) for(const g of E.lit[i]) if(g.ax===ax&&Math.abs(g.val-val)<1e-9) polys(g.p.map(p=>p.map(q=>T3(g,q))),alpha(C.sun,0.9));
+        poly(Q,null,st,lw);}}
+  }
+  if(deskOn()){const [a,b,c,d]=deskRect(), z=DESK_Z, leg=C.ink2, [sd_,su_]=deskSeat(), k=0.22;
+    if(!ROOM.furn){for(const [x,y] of [[a,c],[a,d],[b,d],[b,c]]) line([x,y,0],[x,y,z],leg,1);
     poly([[a,c,z],[b,c,z],[b,d,z],[a,d,z]],alpha(css('--surface'),0.82),leg,1.5);
-    if(!HT&&!LM&&!HM) for(const p of deskLit(E)) poly(p.map(q=>[q[0],q[1],z]),alpha(C.sun,0.9),null);
+    if(!HT&&!LM&&!HM) for(const p of deskLit(E)) poly(p.map(q=>[q[0],q[1],z]),alpha(C.sun,0.9),null);}
     poly([[sd_-k,su_-k,0.46],[sd_+k,su_-k,0.46],[sd_+k,su_+k,0.46],[sd_-k,su_+k,0.46]],alpha(leg,0.35),leg,1);
     line([sd_,su_,0.46],[sd_,su_,DESK.z-0.12],leg,3); const q=pr([sd_,su_,DESK.z]), r1=pr([sd_,su_,DESK.z+0.12]);
     ctx.beginPath(); ctx.arc(q[0],q[1],Math.max(3,Math.hypot(q[0]-r1[0],q[1]-r1[1])),0,7); ctx.fillStyle=leg; ctx.fill();}
@@ -931,6 +1039,7 @@ function draw3D(){
   if(!HT&&!LM&&!HM&&E.rects.length){
     for(const r of E.rects) for(const [u,z] of [[r.u0,r.z0],[r.u1,r.z0],[r.u1,r.z1],[r.u0,r.z1]]){
       let t=z/s.U; for(const k of ['back','left','right']){const th=wallHit(RG.walls[k],s,u); if(th!==null&&th>=0) t=Math.min(t,th);}
+      {const fb=rayBox([0,u,z],[s.Ef,s.Nr,-s.U],t); if(fb) t=fb.t;}
       line([0,u,z],[s.Ef*t,u+s.Nr*t,z-s.U*t],alpha(C.sun,0.45),1);
     }
   }
@@ -966,17 +1075,19 @@ function drawPlan(){
   const {ctx,w,h}=setupCanvas(cv,Math.round(clamp(w0*1.05,260,520)));
   const Wl=RG.walls, H=P.H;
   // transformações: piso (d,u) -> (X=u, Y=d); paredes (s,z) rebatidas para fora
-  const T={floor:(x,y)=>[y,x]};
+  const T={floor:(x,y)=>[y,x]}, TF=q=>q.face==='furn'?[q.y,q.x]:T[q.face](q.x,q.y);
   for(const k in Wl){const wl=Wl[k];T[k]=(x,y)=>[wl.a[1]+x*wl.e[1]+y*wl.o[1], wl.a[0]+x*wl.e[0]+y*wl.o[0]];}
   const D=Object.assign(FACE_DIM(),{win:[Wl.win.len,H]});
   const corners=k=>k==='floor'?RG.floor.map(q=>T.floor(q[0],q[1])):[T[k](0,0),T[k](D[k][0],0),T[k](D[k][0],D[k][1]),T[k](0,D[k][1])];
-  let X0=1e9,X1=-1e9,Y0=1e9,Y1=-1e9; for(const k in T) for(const q of corners(k)){X0=Math.min(X0,q[0]);X1=Math.max(X1,q[0]);Y0=Math.min(Y0,q[1]);Y1=Math.max(Y1,q[1]);}
-  const pad=14, sc=Math.min((w-2*pad)/(X1-X0),(h-2*pad)/(Y1-Y0));
+  let X0=1e9,X1=-1e9,Y0=1e9,Y1=-1e9; for(const k of state.zoom?['floor']:Object.keys(T)) for(const q of corners(k)){X0=Math.min(X0,q[0]);X1=Math.max(X1,q[0]);Y0=Math.min(Y0,q[1]);Y1=Math.max(Y1,q[1]);}
+  const pad=state.zoom?22:14, sc=Math.min((w-2*pad)/(X1-X0),(h-2*pad)/(Y1-Y0));
   const ox=(w-sc*(X1-X0))/2-sc*X0, oy=(h-sc*(Y1-Y0))/2-sc*Y0;
+  if(state.zoom){ctx.beginPath(); ctx.rect(ox+sc*X0-1.5,oy+sc*Y0-1.5,sc*(X1-X0)+3,sc*(Y1-Y0)+3); ctx.save(); ctx.clip();}
   const S=(X,Y)=>[ox+sc*X,oy+sc*Y]; gPlan={ox,oy,sc};
   const C={floor:css('--floor'),a:css('--wall-a'),b:css('--wall-b'),line:css('--line'),ink:css('--ink'),ink2:css('--ink-2'),ink3:css('--ink-3'),sun:css('--sun'),sky:css('--sky')};
   const col={floor:C.floor,back:C.b,left:C.a,right:C.a,win:C.b};
   const pathXY=pts=>{ctx.beginPath();pts.forEach((q,i)=>{const p=S(q[0],q[1]);i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]);});ctx.closePath();};
+  const fillXY=(L,fill)=>{if(!L.length)return; ctx.beginPath(); for(const pts of L){pts.forEach((q,i)=>{const p=S(q[0],q[1]);i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]);});ctx.closePath();} ctx.fillStyle=fill; ctx.fill();};
   const quadFace=(k,x0,y0,x1,y1,fill,grow)=>{pathXY([T[k](x0,y0),T[k](x1,y0),T[k](x1,y1),T[k](x0,y1)]);ctx.fillStyle=fill;ctx.fill();if(grow){ctx.strokeStyle=fill;ctx.lineWidth=0.6;ctx.stroke();}};
   for(const k in T){pathXY(corners(k));ctx.fillStyle=col[k];ctx.fill();}
   // janela
@@ -987,14 +1098,14 @@ function drawPlan(){
   if(P.mull>0) quadFace('win',uc-P.mull/2,P.sill,uc+P.mull/2,P.sill+P.wh,C.ink2);
   const mode=state.mode, HT=getHeat(), g=HT&&HT.g, max=HT?HT.max:0;
   if(g){
-    if(max>0) for(const k in g){const G=g[k];
+    if(max>0) for(const k in T){const G=g[k]; if(!G)continue;
       for(let i=0;i<G.nx;i++) for(let j=0;j<G.ny;j++){const v=G.a[i*G.ny+j]; if(v<=0)continue; quadFace(k,i*CELL,j*CELL,(i+1)*CELL,(j+1)*CELL,ramp(v/max),1);}
     }
   } else if(mode==='lux'){
     const LM=getLuxMap();
     if(!LM.night){ctx.save(); pathXY(corners('floor')); ctx.clip(); for(let i=0;i<LM.nx;i++) for(let j=0;j<LM.ny;j++){const v=LM.a[i*LM.ny+j]; if(v<0)continue; quadFace('floor',i*LM.c,j*LM.c,Math.min((i+1)*LM.c,RG.L),Math.min((j+1)*LM.c,RG.W),ramp(luxT(v)),1);} ctx.restore();}
   } else if(mode!=='holes') {
-    for(const k in E.pt) for(const p of E.pt[k]){pathXY(p.map(q=>T[k](q[0],q[1])));ctx.fillStyle=alpha(C.sun,0.92);ctx.fill();}
+    for(const k in E.pt) fillXY(E.pt[k].map(p=>p.map(q=>T[k](q[0],q[1]))),alpha(C.sun,0.92));
   }
   // grade do piso e contornos
   const gs=Math.max(RG.L,RG.W)>8?1:0.5;
@@ -1007,21 +1118,29 @@ function drawPlan(){
   for(const k in T){pathXY(corners(k));ctx.stroke();}
   pathXY([T.win(u0,P.sill),T.win(u1,P.sill),T.win(u1,P.sill+P.wh),T.win(u0,P.sill+P.wh)]);ctx.strokeStyle=C.ink2;ctx.lineWidth=1.5;ctx.stroke();
   // mesa do computador
-  {const [a,b,c,d]=deskRect(), [sd,su]=deskSeat(), p=S(su,sd), r0=Math.max(3.5,0.14*sc);
-    pathXY([[c,a],[d,a],[d,b],[c,b]]); if(mode!=='lux'&&!g){ctx.fillStyle=alpha(css('--surface'),0.75);ctx.fill();}
+  if(furnOn()){const bs=boxes(), rc=b=>[[b.lo[1],b.lo[0]],[b.hi[1],b.lo[0]],[b.hi[1],b.hi[0]],[b.lo[1],b.hi[0]]];
+    for(const i of bs.map((_,i)=>i).sort((a,b)=>bs[a].hi[2]-bs[b].hi[2])){const b=bs[i];
+      pathXY(rc(b)); if(mode!=='lux'){ctx.fillStyle=alpha(css('--fu-t'),0.8);ctx.fill();}
+      if(g&&max>0&&g['t'+i]){const G=g['t'+i]; for(let x=0;x<G.nx;x++)for(let y=0;y<G.ny;y++){const v=G.a[x*G.ny+y]; if(v>0) quadFace('floor',b.lo[0]+x*CELL,b.lo[1]+y*CELL,Math.min(b.hi[0],b.lo[0]+(x+1)*CELL),Math.min(b.hi[1],b.lo[1]+(y+1)*CELL),ramp(v/max),1);}}
+      if(mode==='instant'&&E.lit) for(const f of E.lit[i]) if(f.ax===2) fillXY(f.p.map(p=>p.map(q=>[q[1],q[0]])),alpha(C.sun,0.92));
+      pathXY(rc(b)); ctx.strokeStyle=SEL===b.k?css('--h-4'):C.ink2; ctx.lineWidth=SEL===b.k?2.4:1.2; ctx.stroke();}
+    if(mode!=='lux'){ctx.font='11px '+css('--font-body'); ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.lineWidth=3; ctx.lineJoin='round';
+      for(const it of furnItems()){const q=S(it.u+it.w/2,it.d+it.l/2), n=FURN[it.k].n, tw=ctx.measureText(n).width, v=it.w*sc<tw&&it.l>it.w; if((v?it.l:it.w)*sc<tw-3) continue; ctx.save(); ctx.translate(q[0],q[1]); if(v)ctx.rotate(-Math.PI/2); ctx.strokeStyle=alpha(css('--surface'),0.8); ctx.strokeText(n,0,0); ctx.fillStyle=C.ink; ctx.fillText(n,0,0); ctx.restore();}}}
+  if(deskOn()){const [a,b,c,d]=deskRect(), [sd,su]=deskSeat(), p=S(su,sd), r0=Math.max(3.5,0.14*sc);
+    if(!ROOM.furn){pathXY([[c,a],[d,a],[d,b],[c,b]]); if(mode!=='lux'&&!g){ctx.fillStyle=alpha(css('--surface'),0.75);ctx.fill();}
     if(mode==='instant') for(const q of deskLit(E)){pathXY(q.map(v=>[v[1],v[0]]));ctx.fillStyle=alpha(C.sun,0.92);ctx.fill();}
-    pathXY([[c,a],[d,a],[d,b],[c,b]]); ctx.strokeStyle=C.ink2; ctx.lineWidth=1.5; ctx.stroke();
-    ctx.beginPath(); ctx.arc(p[0],p[1],r0,0,7); ctx.fillStyle=C.ink2; ctx.fill();
-    const n=DESK.face==='u'?[1,0]:[0,-1]; ctx.beginPath(); ctx.moveTo(p[0]+n[0]*r0,p[1]+n[1]*r0); ctx.lineTo(p[0]+n[0]*(r0+5),p[1]+n[1]*(r0+5)); ctx.lineWidth=2.5; ctx.stroke();
-    if(mode!=='lux'){const t=S((c+d)/2,(a+b)/2); ctx.fillStyle=C.ink; ctx.font='11px '+css('--font-body'); ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText('mesa',t[0],t[1]);}}
+    pathXY([[c,a],[d,a],[d,b],[c,b]]); ctx.lineWidth=1.5; ctx.strokeStyle=C.ink2; ctx.stroke();}
+    ctx.strokeStyle=C.ink2; ctx.beginPath(); ctx.arc(p[0],p[1],r0,0,7); ctx.fillStyle=C.ink2; ctx.fill();
+    const n={u:[1,0],d:[0,-1],U:[-1,0],D:[0,1]}[DESK.face]; ctx.beginPath(); ctx.moveTo(p[0]+n[0]*r0,p[1]+n[1]*r0); ctx.lineTo(p[0]+n[0]*(r0+5),p[1]+n[1]*(r0+5)); ctx.lineWidth=2.5; ctx.stroke();
+    if(mode!=='lux'&&!ROOM.furn){const t=S((c+d)/2,(a+b)/2); ctx.fillStyle=C.ink; ctx.font='11px '+css('--font-body'); ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText('mesa',t[0],t[1]);}}
   // pontos de referência da luz natural
   if(mode==='lux'){ctx.fillStyle=C.ink;ctx.font='11px '+css('--font-body');ctx.textAlign='left';ctx.textBaseline='middle';
     for(const [n,d,u] of refPts()){const p=S(u,d);ctx.beginPath();ctx.arc(p[0],p[1],3.5,0,7);ctx.fill();ctx.fillText(n,p[0]+6,p[1]);}}
-  if(mode==='holes'&&HOLES.length){const HD=getHoleDay(state.doy), G=winGeo(), sp=E.sp, P2=q=>S(...T[q.face](q.x,q.y));
+  if(mode==='holes'&&HOLES.length){const HD=getHoleDay(state.doy), G=winGeo(), sp=E.sp, P2=q=>S(...TF(q));
     ctx.font='600 10px '+css('--font-body'); ctx.textBaseline='middle'; ctx.textAlign='left';
     HOLES.forEach((h,i)=>{const c=HCOL(i), [hu,hz]=holeAbs(h), tr=HD.tr[i];
       ctx.beginPath(); let prev=null; for(const q of tr){const sp_=q.sp; if(!sp_){prev=null;continue;} const r=P2(sp_);
-        if(prev&&(prev.face===sp_.face||prev.face==='floor'||sp_.face==='floor')) ctx.lineTo(r[0],r[1]); else ctx.moveTo(r[0],r[1]); prev=sp_;}
+        if(prev&&(prev.face===sp_.face||[prev.face,sp_.face].some(f=>f==='floor'||f==='furn'))) ctx.lineTo(r[0],r[1]); else ctx.moveTo(r[0],r[1]); prev=sp_;}
       ctx.strokeStyle=c; ctx.lineWidth=2.2; ctx.lineJoin='round'; ctx.lineCap='round'; ctx.stroke();
       tr.forEach((q,k)=>{if(!q.sp||(k&&tr[k-1].sp)||q.m%60===0) return; const r=P2(q.sp), lb=fmtTime(q.m); ctx.beginPath(); ctx.arc(r[0],r[1],3.5,0,7); ctx.fillStyle=css('--surface'); ctx.fill(); ctx.strokeStyle=c; ctx.lineWidth=1.8; ctx.stroke();
         ctx.lineWidth=3; ctx.strokeStyle=alpha(css('--surface'),0.85); ctx.strokeText(lb,r[0]+6,r[1]); ctx.fillStyle=c; ctx.fillText(lb,r[0]+6,r[1]);});
@@ -1037,6 +1156,8 @@ function drawPlan(){
     ctx.save();ctx.translate(p[0],p[1]);ctx.rotate(ang);ctx.fillText(N[k],0,0);ctx.restore();}
   ctx.font='600 12px '+css('--font-body'); ctx.fillStyle=C.ink;
   if(mode!=='lux'){const p=S((RG.uL+RG.W)/2,RG.L-0.2*Math.max(1,RG.L/4.2)); ctx.fillText(RG.Wb===RG.W?'Piso '+nf(RG.W)+' × '+nf(RG.L)+' m':'Piso '+nf(RG.area,1)+' m²',p[0],p[1]);}
+  if(state.zoom){ctx.restore(); const a=S(u0,0), b=S(u1,0); ctx.strokeStyle=C.ink2; ctx.lineWidth=5; ctx.beginPath(); ctx.moveTo(a[0],a[1]-2); ctx.lineTo(b[0],b[1]-2); ctx.stroke();
+    ctx.fillStyle=C.ink2; ctx.font='11px '+css('--font-body'); ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText('janela ('+card16(wallAz(Wl.win))+')',(a[0]+b[0])/2,a[1]-13);}
   // legenda
   const lg=document.getElementById('planLegend');
   holeBarUI();
@@ -1144,21 +1265,21 @@ function updateTiles(){
   document.getElementById('sunInfo').textContent='Sol: altura '+nf(e.sp.alt,1)+'° · azimute '+nf(e.sp.az,1)+'°';
   const walls=[['back',N.back],['left',N.left],['right',N.right]].filter(([k])=>e.ar[k]>0.0005).map(([k,n])=>n.replace('Parede ','')+' '+nf(e.ar[k])+' m²').join(' · ')||'nenhuma parede';
   const tiles=[
-    {now:1,k:'Área iluminada agora',v:nf(e.tot)+' m²',d:'piso '+nf(e.ar.floor)+' m² · '+walls},
+    {now:1,k:'Área iluminada agora',v:nf(e.tot+(e.fa||0))+' m²',d:'piso '+nf(e.ar.floor)+' m² · '+(e.fa>0.0005?'móveis '+nf(e.fa)+' m² · ':'')+walls},
     {now:1,k:'Alcance no piso agora',v:e.ar.floor>0?nf(e.depth)+' m':'—',d:'a partir da parede da janela'},
     {now:1,k:'Potência direta agora',v:nf(e.power,0)+' W',d:'céu limpo, abertura efetiva '+nf(e.Aeff*1e4/1e4,2)+' m²'},
     (()=>{const p=luxPoints(state.doy,state.minute), rp=allPts(), mid=PICK?rp.length-1:Math.min(1,rp.length-1);
       const hit=PICK&&p&&sunHits(e.sp,e.s,winGeo(),PICK.d,PICK.u,LX.hwp);
       return {now:1,k:'Luz natural · '+rp[mid][0],v:p?fmtLux(p[mid])+' lx':'—',d:p?(hit?'+ sol direto no ponto agora · ':'')+rp.map((r,i)=>i===mid?null:r[0]+' '+fmtLux(p[i])).filter(Boolean).join(' · ')+' lx · céu '+(SKY==='clear'?'limpo':'nublado'):'sol abaixo do horizonte'};})(),
     {k:'Sol direto em '+fmtDate(state.doy),v:dd.hours>0?nf(dd.hours,1)+' h':'0 h',d:(dd.first!==null?'das '+fmtTime(dd.first)+' às '+fmtTime(dd.last+STEP):'sem sol direto neste dia')+(()=>{const pa=getPtAnn(); if(!pa) return ''; const q=pa.days[state.doy-1]; return ' · no ponto: '+(q.hours>0?nf(q.hours,1)+' h, '+fmtTime(q.first)+'–'+fmtTime(q.last+STEP):'nenhum');})()},
-    (()=>{const q=getDeskDay(state.doy), R=x=>x[2]>0?nf(x[2],1)+' h, '+fmtTime(x[0])+'–'+fmtTime(x[1]+STEP):'nenhum'; return {k:'Mesa do computador · sol direto',v:q.t[2]>0?nf(q.t[2],1)+' h':'0 h',d:'no tampo: '+R(q.t)+' · no rosto: '+R(q.f)};})(),
+    !deskOn()?null:(()=>{const q=getDeskDay(state.doy), R=x=>x[2]>0?nf(x[2],1)+' h, '+fmtTime(x[0])+'–'+fmtTime(x[1]+STEP):'nenhum'; return {k:'Mesa do computador · sol direto',v:q.t[2]>0?nf(q.t[2],1)+' h':'0 h',d:'no tampo: '+R(q.t)+' · no rosto: '+R(q.f)};})(),
     {k:'Energia direta no dia',v:nf(dd.kwh,2)+' kWh',d:'maior mancha no piso '+nf(dd.maxF)+' m², alcance '+nf(dd.maxD)+' m'},
-  ];
+  ].filter(Boolean);
   document.getElementById('tiles').innerHTML=tiles.map(t=>`<div class="tile${t.now?' now':''}"><span class="k">${t.k}</span><span class="v">${t.v}</span><span class="d">${t.d}</span></div>`).join('');
 }
 function drawHours(){const pa=getPtAnn(); drawLine('cHours',ANN.days.map(d=>d.hours),1,'h',pa?{vals:pa.days.map(d=>d.hours),color:css('--pick'),name:'ponto'}:null);
   document.getElementById('hoursSub').innerHTML=pa?'<span style="color:var(--sun)">●</span> cômodo · <span style="color:var(--pick)">●</span> ponto escolhido':'';}
-function renderInstant(){E=evalAt(state.doy,state.minute); updateTiles(); draw3D(); drawPlan(); drawDayLux(); drawHeat(); drawHours(); drawLine('cKwh',ANN.days.map(d=>d.kwh),2,'kWh');}
+function renderInstant(){E=shade(evalAt(state.doy,state.minute)); furnUI(); updateTiles(); draw3D(); drawPlan(); drawDayLux(); drawHeat(); drawHours(); drawLine('cKwh',ANN.days.map(d=>d.kwh),2,'kWh');}
 function syncTimeRange(){const a=T0+ANN.lr0*STEP,b=T0+(ANN.lr1+1)*STEP; sMin.min=a; sMin.max=b; state.minute=clamp(state.minute,a,b); sMin.value=state.minute;}
 function renderAll(){readRamp(); leafLabels(); syncTimeRange(); renderInstant();}
 
@@ -1177,14 +1298,15 @@ function readParams(){
   if(Math.abs(np.lat)>66){err.textContent='Use uma latitude entre −66° e 66°.';return false;}
   if(np.balD>0&&(np.ow<=0||np.oz<=0||np.oz>np.H)){err.textContent='Na sacada, o vão externo precisa de largura e de uma altura livre até o pé-direito.';return false;}
   err.textContent=''; Object.assign(P,np); Object.assign(LX,nl); roomGeo();
-  {const m=readDesk(); if(m){err.textContent=m;return false;}} CELL=clamp(Math.max(P.L,P.W)/90,0.05,0.15);
+  {const m=readDesk(); if(m){err.textContent=m;return false;}} CELL=clamp(Math.max(P.L,P.W)/90,0.05,0.15); if(ROOM.furn){ROOM.furn.forEach(keepIn); FV++;}
   if(PICK&&!inFloor(PICK.d,PICK.u)){PICK=null; ROOM.pick=null;} saveRooms(); if(document.getElementById('pickBar')) pickUI(); return true;
 }
 /* ---------- Cômodos ---------- */
 const ROOMS={
   valinhos:{sub:'Janela a leste em Valinhos (SP) · sol direto e luz natural ao longo de 2026',leaves:true,refs:null,
     P:{W:3,L:4.2,wb:3,H:2.7,ww:1.2,wOff:0.9,wh:0.9,sill:1.05,mull:0.13,wallT:0.15,ohD:0.87,ohOff:0.68,facade:90,lat:-22.97,lon:-47,obs:0,closeL:false,closeR:false,balD:0,oa:0,ow:0,oz:0},
-    desk:{d:1,u:0.87,l:1,w:0.6,z:1.3,face:'u'},
+    desk:{d:1.55,u:0.9,l:0.9,w:0.6,z:1.3,face:'u'},
+    furnOn:true, furn:[{k:'cama',d:0,u:2,l:2.25,w:1,h:0.55,r:0},{k:'criado',d:0.1,u:1.47,l:0.45,w:0.47,h:0.6,r:0},{k:'gaveteiro',d:0,u:0,l:0.85,w:0.65,h:1.05,r:0},{k:'cadeira',d:1.65,u:1.3,l:0.42,w:0.42,h:0.85,r:0}],
     LX:{tau:0.75,rf:0.3,rw:0.6,rc:0.8,hwp:0.75},holes:[{x:0.6,z:0.89},{x:0.91,z:0.01}]},
   sp:{sub:'Loft de 85 m², janela de 3,8 m atrás de uma sacada coberta voltada a S (175°, medido) · Brooklin, São Paulo',leaves:false,bal:true,
     refs:[['sofá',0.7,1.6],['mesa do computador',3,1.6],['cama da suíte',9.55,2.8]],
@@ -1194,7 +1316,7 @@ const ROOMS={
 };
 const ROOM_DEFAULTS=JSON.parse(JSON.stringify(ROOMS));
 let ROOM_ID='valinhos', ROOM=ROOMS.valinhos;
-function saveRooms(){ROOM.P=Object.assign({},ROOM.P,pickP()); ROOM.LX=Object.assign({},LX); try{localStorage.setItem('insol-rooms-v1',JSON.stringify({rev:3,id:ROOM_ID,rooms:{valinhos:{P:ROOMS.valinhos.P,LX:ROOMS.valinhos.LX,pick:ROOMS.valinhos.pick||null,holes:ROOMS.valinhos.holes,desk:ROOMS.valinhos.desk},sp:{P:ROOMS.sp.P,LX:ROOMS.sp.LX,pick:ROOMS.sp.pick||null,holes:ROOMS.sp.holes,desk:ROOMS.sp.desk}}}));}catch(_){}}
+function saveRooms(){ROOM.P=Object.assign({},ROOM.P,pickP()); ROOM.LX=Object.assign({},LX); try{localStorage.setItem('insol-rooms-v1',JSON.stringify({rev:4,id:ROOM_ID,rooms:{valinhos:{P:ROOMS.valinhos.P,LX:ROOMS.valinhos.LX,pick:ROOMS.valinhos.pick||null,holes:ROOMS.valinhos.holes,desk:ROOMS.valinhos.desk,furn:ROOMS.valinhos.furn,furnOn:ROOMS.valinhos.furnOn},sp:{P:ROOMS.sp.P,LX:ROOMS.sp.LX,pick:ROOMS.sp.pick||null,holes:ROOMS.sp.holes,desk:ROOMS.sp.desk}}}));}catch(_){}}
 function pickP(){const o={};for(const k in ROOM_DEFAULTS[ROOM_ID].P) o[k]=P[k];return o;}
 /* Configuração salva antes da sacada: o loft media a partir do vão externo e não tinha viga nem caixilho */
 function migrate(j){
@@ -1202,12 +1324,15 @@ function migrate(j){
   /* rev 3: beiral do quarto com 87 cm de projeção, 68 cm acima do topo da janela, pelas fotos de 26/12/2026 às 08:39 e 09:44.
      Só troca os padrões antigos (25/0 e 25/12); valor digitado fica como está. */
   const rev=j.rev||1;
+  /* rev 4: mesa do quarto reposicionada pela foto; só troca o padrão antigo */
+  if(rev<4&&v&&v.desk&&v.desk.d===1&&v.desk.u===0.87&&v.desk.l===1&&v.desk.w===0.6) for(const k of ['d','u','l','w']) delete v.desk[k];
   if(rev<3&&v&&v.P&&v.P.ohD===0.25&&v.P.ohOff===(rev===2?0.12:0)){delete v.P.ohD; delete v.P.ohOff;}
   if(v&&v.P&&v.P.balD===undefined){if(v.P.sill===1.1)delete v.P.sill; if(v.P.mull===0.05)delete v.P.mull;}
   if(l&&l.P&&l.P.balD===undefined){const o=l.P; l.P={facade:o.facade,lat:o.lat,lon:o.lon}; if(o.obs>0)l.P.obs=o.obs; if(l.LX&&l.LX.tau===0.78)delete l.LX.tau;
     if(l.pick){const d=l.pick.d-2.55,u=l.pick.u-0.386; l.pick=d>0&&u>0?{d,u}:null;}}
 }
-function loadRooms(){try{const j=JSON.parse(localStorage.getItem('insol-rooms-v1')||'null'); if(!j)return; migrate(j); for(const k in j.rooms) if(ROOMS[k]){if(j.rooms[k].desk)Object.assign(ROOMS[k].desk,j.rooms[k].desk);Object.assign(ROOMS[k].P,j.rooms[k].P);Object.assign(ROOMS[k].LX,j.rooms[k].LX);ROOMS[k].pick=j.rooms[k].pick||null; if(Array.isArray(j.rooms[k].holes)) ROOMS[k].holes=j.rooms[k].holes;}
+function loadRooms(){try{const j=JSON.parse(localStorage.getItem('insol-rooms-v1')||'null'); if(!j)return; migrate(j); for(const k in j.rooms) if(ROOMS[k]){if(j.rooms[k].desk)Object.assign(ROOMS[k].desk,j.rooms[k].desk);Object.assign(ROOMS[k].P,j.rooms[k].P);Object.assign(ROOMS[k].LX,j.rooms[k].LX);ROOMS[k].pick=j.rooms[k].pick||null; if(Array.isArray(j.rooms[k].holes)) ROOMS[k].holes=j.rooms[k].holes;
+    if(ROOMS[k].furn){ROOMS[k].furnOn=j.rooms[k].furnOn!==false; if(Array.isArray(j.rooms[k].furn)) for(const q of j.rooms[k].furn){const it=ROOMS[k].furn.find(x=>x.k===q.k); if(it) for(const f of ['d','u','l','w','h','r']) if(isFinite(q[f])) it[f]=+q[f];}}}
   {const q=ROOMS.sp.P; if(q.facade===157.5) q.facade=175; if(q.lat===-23.6&&q.lon===-46.69){q.lat=-23.6; q.lon=-46.69;}} if(ROOMS[j.id]) ROOM_ID=j.id;}catch(_){}}
 function fillInputs(){
   const set=(id,v)=>{document.getElementById(id).value=+(+v).toFixed(4);};
@@ -1224,7 +1349,7 @@ function fillInputs(){
   document.querySelectorAll('[data-room]').forEach(b=>{const on=b.dataset.room===ROOM_ID;b.classList.toggle('on',on);b.setAttribute('aria-selected',on);});
 }
 function selectRoom(id){
-  ROOM_ID=id; ROOM=ROOMS[id]; Object.assign(P,{closeL:false,closeR:false},ROOM.P); Object.assign(LX,ROOM.LX); PICK=ROOM.pick?{d:ROOM.pick.d,u:ROOM.pick.u}:null; HOLES=(ROOM.holes||[]).map(h=>({x:h.x,z:h.z})); DESK=ROOM.desk;
+  ROOM_ID=id; ROOM=ROOMS[id]; Object.assign(P,{closeL:false,closeR:false},ROOM.P); Object.assign(LX,ROOM.LX); PICK=ROOM.pick?{d:ROOM.pick.d,u:ROOM.pick.u}:null; HOLES=(ROOM.holes||[]).map(h=>({x:h.x,z:h.z})); DESK=ROOM.desk; SEL=null; FV++; furnToggleUI();
   fillInputs(); if(!readParams()) return;
   luxVer++; ANN=computeAnnual(); dayHeat=null; yearHeat=null; luxMapC=null; dayLuxC=null;
   if(!PICK&&state.metric==='pt'){state.metric='total'; document.getElementById('metric').value='total';}
@@ -1276,22 +1401,74 @@ bPlay.addEventListener('click',()=>{if(state.playing){stopPlay();return;} state.
 
 // arrastar 3D
 const c3d=document.getElementById('c3d'); let drag=null;
-c3d.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,yaw:state.view.yaw,pitch:state.view.pitch,touch:e.pointerType==='touch'}; if(!drag.touch) c3d.setPointerCapture(e.pointerId);});
+c3d.addEventListener('touchstart',e=>{if(SEL&&e.touches.length===1){const h=hit3D(e.touches[0]); if(h&&h.k===SEL)e.preventDefault();}},{passive:false});
+c3d.addEventListener('pointerdown',e=>{const h=SEL?hit3D(e):null; if(h&&h.k===SEL){const it=furnItem(SEL), f=ray3D(e).at(h.z); if(f){fdrag={k:SEL,z:h.z,d:f[0],u:f[1],d0:it.d,u0:it.u,moved:false,x:e.clientX,y:e.clientY}; c3d.setPointerCapture(e.pointerId);}}
+  drag={x:e.clientX,y:e.clientY,yaw:state.view.yaw,pitch:state.view.pitch,touch:e.pointerType==='touch'}; if(!drag.touch) c3d.setPointerCapture(e.pointerId);});
 let raf3=0;
-c3d.addEventListener('pointermove',e=>{if(!drag)return; state.view.yaw=drag.yaw-(e.clientX-drag.x)*0.5; if(!drag.touch) state.view.pitch=clamp(drag.pitch+(e.clientY-drag.y)*0.4,8,88);
+c3d.addEventListener('pointermove',e=>{if(!drag)return; if(fdrag){if(!fdrag.moved&&Math.hypot(e.clientX-fdrag.x,e.clientY-fdrag.y)<5)return; const f=ray3D(e).at(fdrag.z); if(f)dragTo(f[0],f[1]); return;} state.view.yaw=drag.yaw-(e.clientX-drag.x)*0.5; if(!drag.touch) state.view.pitch=clamp(drag.pitch+(e.clientY-drag.y)*0.4,8,88);
   if(!raf3) raf3=requestAnimationFrame(()=>{raf3=0;draw3D();});});
 document.getElementById('bTop').addEventListener('click',e=>{const top=state.view.pitch<80; state.view.pitch=top?88:42; e.target.textContent=top?'Ver inclinado':'Ver de cima'; draw3D();});
 document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>{
   document.querySelectorAll('[data-view]').forEach(x=>x.classList.toggle('on',x===b));
   document.getElementById('views').classList.toggle('show-plan',b.dataset.view==='plan'); draw3D(); drawPlan();}));
-function pick3D(e){
-  const g=g3d; if(!g) return; const b=c3d.getBoundingClientRect(), sx=e.clientX-b.left, sy=e.clientY-b.top;
+function ray3D(e){
+  const g=g3d; const b=c3d.getBoundingClientRect(), sx=e.clientX-b.left, sy=e.clientY-b.top;
   const rx=(sx-g.w/2)/g.f+g.cx, ry=-(sy-g.h/2)/g.f+g.cy, dir=[g.fwd[0]+rx*g.right[0]+ry*g.up[0],g.fwd[1]+rx*g.right[1]+ry*g.up[1],g.fwd[2]+rx*g.right[2]+ry*g.up[2]];
-  if(dir[2]>=-1e-9) return; const t=-g.cam[2]/dir[2], d=g.cam[0]+t*dir[0], u=g.cam[1]+t*dir[1];
+  return {cam:g.cam,dir,at:z=>{if(dir[2]>=-1e-9) return null; const t=(z-g.cam[2])/dir[2]; return [g.cam[0]+t*dir[0],g.cam[1]+t*dir[1]];}};
+}
+function hit3D(e){if(!g3d) return null; const q=ray3D(e), b=rayBox(q.cam,q.dir,1e9); return b?{k:b.b.k,z:q.cam[2]+b.t*q.dir[2]}:null;}
+function pick3D(e){
+  if(!g3d) return; const h=hit3D(e); if(h&&SEL!==h.k){selectFurn(h.k); return;}
+  const f=ray3D(e).at(0); if(!f) return; const [d,u]=f;
   if(inFloor(d,u)) setPick(d,u);
 }
-c3d.addEventListener('pointerup',e=>{if(drag&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<6) pick3D(e); drag=null;}); c3d.addEventListener('pointercancel',()=>drag=null);
-document.getElementById('cPlan').addEventListener('click',e=>{const g=gPlan; if(!g) return; const b=e.currentTarget.getBoundingClientRect(), u=(e.clientX-b.left-g.ox)/g.sc, d=(e.clientY-b.top-g.oy)/g.sc; if(inFloor(d,u)) setPick(d,u);});
+c3d.addEventListener('pointerup',e=>{if(fdrag&&fdrag.moved){drag=null; endDrag(); return;} fdrag=null; if(drag&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<6) pick3D(e); drag=null;}); c3d.addEventListener('pointercancel',()=>{drag=null; endDrag();});
+/* ---------- Móveis: selecionar, arrastar, girar ---------- */
+function keepIn(it){it.l=clamp(it.l,0.1,P.L); it.w=clamp(it.w,0.1,P.W); it.d=clamp(it.d,0,P.L-it.l); it.u=clamp(it.u,leftU(it.d+it.l),Math.max(leftU(it.d+it.l),P.W-it.w)); return it;}
+function placeFurn(k,d,u){
+  const it=furnItem(k); if(!it) return; const sn=x=>Math.round(x*20)/20; it.d=sn(d); it.u=sn(u); keepIn(it);
+  if(it.d<0.08)it.d=0; if(P.L-it.l-it.d<0.08)it.d=P.L-it.l; if(it.u-leftU(it.d+it.l)<0.08)it.u=leftU(it.d+it.l); if(P.W-it.w-it.u<0.08)it.u=P.W-it.w; const r2=x=>Math.round(x*100)/100; it.d=r2(it.d); it.u=r2(it.u);
+  if(k==='mesa'){DESK.d=it.d; DESK.u=it.u; document.getElementById('kD').value=it.d; document.getElementById('kU').value=it.u;}
+  FV++;
+}
+function furnChanged(){FV++; luxVer++; dayHeat=null; yearHeat=null; saveRooms();
+  if(state.mode==='year'){document.getElementById('planLegend').textContent='Calculando o ano inteiro…'; setTimeout(renderInstant,20);} else renderInstant();}
+function furnToggleUI(){document.getElementById('furnRow').hidden=!ROOM.furn; document.querySelectorAll('[data-furn]').forEach(b=>b.classList.toggle('on',(b.dataset.furn==='1')===furnOn()));}
+document.querySelectorAll('[data-furn]').forEach(b=>b.addEventListener('click',()=>{const v=b.dataset.furn==='1'; if(!ROOM.furn||v===furnOn()) return; ROOM.furnOn=v; SEL=null; furnToggleUI(); furnChanged();}));
+let furnUIKey='';
+function furnUI(force){
+  const bar=document.getElementById('furnBar'), it=SEL&&furnItem(SEL); bar.hidden=!furnOn(); if(bar.hidden){furnUIKey='';return;}
+  if(!it){if(furnUIKey!=='-'){furnUIKey='-'; bar.innerHTML='<span class="hint">Toque num móvel para selecionar. Arraste na planta; no 3D, arraste depois de selecionar.</span><button type="button" class="mini" id="bFurnRst">Voltar às posições da foto</button>';
+      document.getElementById('bFurnRst').addEventListener('click',()=>{const D=JSON.parse(JSON.stringify(ROOM_DEFAULTS[ROOM_ID])); ROOM.furn=D.furn.map(keepIn); const z=DESK.z; Object.assign(DESK,D.desk,{z}); fillInputs(); furnChanged();});} return;}
+  const N=faceNames(), key=SEL; if(furnUIKey!==key||force){furnUIKey=key; const nm=FURN[SEL].n;
+    const inp=(f,l,v)=>'<label>'+l+'<input type="number" step="0.05" min="0.1" data-ff="'+f+'" value="'+v+'"></label>';
+    bar.innerHTML='<span><i class="sw"></i><b>'+nm[0].toUpperCase()+nm.slice(1)+'</b> · <span id="fPos"></span></span><button type="button" class="mini" id="bFurnRot">Girar 90°</button>'+inp('l','fundo, m',it.l)+inp('w','frente, m',it.w)+(SEL==='mesa'?'':inp('h','altura, m',it.h))+'<button type="button" class="mini" id="bFurnOk">Pronto</button>';
+    document.getElementById('bFurnOk').addEventListener('click',()=>{SEL=null; furnUI(); draw3D(); drawPlan();});
+    document.getElementById('bFurnRot').addEventListener('click',()=>{const q=furnItem(SEL), cx=q.d+q.l/2, cy=q.u+q.w/2, l=q.w, w=q.l; if(l>P.L||w>P.W) return;
+      if(SEL==='mesa'){DESK.l=l; DESK.w=w; DESK.face=FACES4[(q.r+1)%4]; fillInputs();} else {q.l=l; q.w=w; q.r=(q.r+1)%4;} placeFurn(SEL,cx-l/2,cy-w/2); furnUI(true); furnChanged();});
+    bar.querySelectorAll('[data-ff]').forEach(e=>e.addEventListener('change',()=>{const q=furnItem(SEL), f=e.dataset.ff; let v=parseFloat(e.value); if(!isFinite(v)){e.value=q[f];return;} v=f==='h'?clamp(v,...FURN[SEL].h):clamp(v,0.2,f==='l'?P.L:P.W); q[f]=v; if(SEL==='mesa'){DESK[f]=v; fillInputs();} placeFurn(SEL,q.d,q.u); furnUI(true); furnChanged();}));}
+  const f=fdrag&&fdrag.moved?null:furnDay(SEL,state.doy);
+  document.getElementById('fPos').textContent=nf(it.d)+' m da janela · '+nf(it.u-leftU(it.d+it.l))+' m da parede '+N.left.replace('Parede ','')+(f?' · sol em '+fmtDate(state.doy)+': '+(f.first===null?'nenhum':fmtTime(f.first)+'–'+fmtTime(f.last+STEP)):'');
+}
+document.getElementById('bZoom').addEventListener('click',e=>{state.zoom=!state.zoom; e.target.textContent=state.zoom?'Mostrar paredes':'Ampliar piso'; document.getElementById('planTitle').textContent=state.zoom?'Planta do piso':'Planta rebatida'; document.getElementById('planHint').textContent=(state.zoom?'':'Paredes abertas para fora · ')+'toque no piso para escolher um ponto'; drawPlan();});
+function selectFurn(k){SEL=k; furnUI(true); draw3D(); drawPlan();}
+let fdrag=null, rafF=0;
+function dragTo(d,u){
+  if(!fdrag.moved){fdrag.moved=true; SEL=fdrag.k; furnUI(true);} placeFurn(fdrag.k,fdrag.d0+d-fdrag.d,fdrag.u0+u-fdrag.u); FV++;
+  if(!rafF) rafF=requestAnimationFrame(()=>{rafF=0; if(!fdrag) return; E=shade(evalAt(state.doy,state.minute)); furnUI(); draw3D(); drawPlan();});
+}
+function endDrag(){const m=fdrag&&fdrag.moved; fdrag=null; if(m) furnChanged();}
+const cPl=document.getElementById('cPlan');
+function planPt(e){const g=gPlan, b=cPl.getBoundingClientRect(); return [(e.clientY-b.top-g.oy)/g.sc,(e.clientX-b.left-g.ox)/g.sc];}
+function planHit(d,u){let best=null; for(const it of furnItems()){const o=Math.max(it.d-d,d-it.d-it.l,it.u-u,u-it.u-it.w,0), pad=Math.min(0.2,8/gPlan.sc); if(o>pad)continue; const sc=o*100+it.l*it.w-(SEL===it.k?50:0); if(!best||sc<best.sc)best={sc,k:it.k};} return best&&best.k;}
+let pdown=null;
+cPl.addEventListener('touchstart',e=>{if(gPlan&&e.touches.length===1&&planHit(...planPt(e.touches[0])))e.preventDefault();},{passive:false});
+cPl.addEventListener('pointerdown',e=>{if(!gPlan||!e.isPrimary) return; const [d,u]=planPt(e), k=planHit(d,u); pdown={x:e.clientX,y:e.clientY,d,u,k};
+  if(k){const it=furnItem(k); fdrag={k,d,u,d0:it.d,u0:it.u,moved:false}; cPl.setPointerCapture(e.pointerId);}});
+cPl.addEventListener('pointermove',e=>{if(!pdown){if(gPlan&&e.pointerType==='mouse')cPl.style.cursor=planHit(...planPt(e))?'move':''; return;} if(!fdrag) return; if(!fdrag.moved&&Math.hypot(e.clientX-pdown.x,e.clientY-pdown.y)<5) return; dragTo(...planPt(e));});
+cPl.addEventListener('pointerup',()=>{const p=pdown, mv=fdrag&&fdrag.moved; pdown=null; if(mv){endDrag();return;} fdrag=null; if(!p) return;
+  if(p.k&&SEL!==p.k) selectFurn(p.k); else if(inFloor(p.d,p.u)) setPick(p.d,p.u);});
+cPl.addEventListener('pointercancel',()=>{pdown=null; endDrag();});
 
 // tooltips
 const tip=document.getElementById('tip');
