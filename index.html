@@ -221,7 +221,14 @@ header .sub{flex-basis:100%}
             <button type="button" data-leaf="R" data-v="1" class="closed">Fechada</button>
           </div>
         </div>
-        <p class="hint leafnote" style="margin:0">Esquerda e direita para quem está dentro do cômodo olhando pela janela. Folha fechada bloqueia o sol, como uma veneziana ou folha cega.</p>
+        <div class="leaf">
+          <div class="lt"><b>Vidro</b><span>as duas folhas</span></div>
+          <div class="seg" role="group" aria-label="Folhas de vidro">
+            <button type="button" data-glass="0" class="on">Fechado</button>
+            <button type="button" data-glass="1">Aberto</button>
+          </div>
+        </div>
+        <p class="hint leafnote" style="margin:0">Esquerda e direita para quem está dentro do cômodo olhando pela janela. Folha fechada bloqueia o sol, como uma veneziana ou folha cega. Com o vidro aberto, o sol passa também pela área do caixilho e do montante.</p>
         <div class="holes">
           <div class="lt"><b>Furos na janela</b><span class="hint">ver no modo Furos</span></div>
           <div id="holeList" style="display:grid;gap:6px"></div>
@@ -239,7 +246,7 @@ header .sub{flex-basis:100%}
           <div class="f"><label for="pH">Pé-direito, m<span class="est">estimado</span></label><input id="pH" type="number" step="0.05" min="2" value="2.7"></div>
         </fieldset>
         <fieldset>
-          <legend>Janela (2 folhas, centralizada)</legend>
+          <legend>Janela (vidro fechado)</legend>
           <div class="f"><label for="pWW">Largura, m</label><input id="pWW" type="number" step="0.05" min="0.2" value="1.2"></div>
           <div class="f"><label for="pWOff">Distância do canto esquerdo, m</label><input id="pWOff" type="number" step="0.05" min="0" value="0.9"></div>
           <div class="f"><label for="pWH">Altura, m</label><input id="pWH" type="number" step="0.05" min="0.2" value="0.9"></div>
@@ -249,8 +256,8 @@ header .sub{flex-basis:100%}
         </fieldset>
         <fieldset>
           <legend>Beiral</legend>
-          <div class="f"><label for="pOhD">Projeção, cm<span class="est">estimado</span></label><input id="pOhD" type="number" step="1" min="0" value="87"></div>
-          <div class="f"><label for="pOhOff">Altura acima do topo da janela, cm<span class="est">estimado</span></label><input id="pOhOff" type="number" step="1" min="0" value="68"></div>
+          <div class="f"><label for="pOhD">Projeção, cm<span class="est">estimado</span></label><input id="pOhD" type="number" step="1" min="0" value="101"></div>
+          <div class="f"><label for="pOhOff">Altura acima do topo da janela, cm<span class="est">estimado</span></label><input id="pOhOff" type="number" step="1" min="0" value="83"></div>
         </fieldset>
         <fieldset id="fsBal">
           <legend>Sacada coberta à frente da janela</legend>
@@ -414,7 +421,7 @@ header .sub{flex-basis:100%}
 "use strict";
 const rad=Math.PI/180, deg=180/Math.PI;
 const MONTHS=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
-const P={W:3,L:4.2,H:2.7,ww:1.2,wh:0.9,sill:1.1,mull:0.05,wallT:0.15,ohD:0.87,ohOff:0.68,facade:90,lat:-22.97,lon:-47,tz:-3,year:2026,alt_km:0.66,closeL:false,closeR:false,wb:3,wOff:0.9,obs:0};
+const P={W:3,L:4.2,H:2.7,ww:1.2,wh:0.9,sill:1.1,mull:0.05,wallT:0.15,ohD:1.01,ohOff:0.83,facade:90,lat:-22.97,lon:-47,tz:-3,year:2026,alt_km:0.66,closeL:false,closeR:false,wb:3,wOff:0.9,obs:0};
 const T0=240, T1=1200, STEP=5, ROWS=(T1-T0)/STEP, NDAYS=365;
 let CELL=0.05;
 const state={doy:304,minute:480,view:{yaw:205,pitch:42},mode:'instant',metric:'total',playing:false};
@@ -477,19 +484,23 @@ function roomGeo(){
   RG={W,L,Wb,uL,floor,walls,area,perim,sgn:Math.sign(polyArea(floor))};
   return RG;
 }
-const winU=()=>[P.wOff,P.wOff+P.ww];
+/* As medidas da janela são as do vidro fechado. Com as folhas de vidro abertas, somem o caixilho (7 cm em volta, medido por foto), o montante central e a perda do vidro. */
+const GF=0.07, gm=()=>P.glassOpen?GF:0;
+const winU=()=>[Math.max(0,P.wOff-gm()),Math.min(P.W,P.wOff+P.ww+gm())];
+const winZ=()=>[Math.max(0,P.sill-gm()),Math.min(P.H,P.sill+P.wh+gm())];
+const mullW=()=>P.glassOpen?0:P.mull, tauW=()=>P.glassOpen?1:LX.tau, ohZ=()=>P.sill+P.wh+P.ohOff;
 function inFloor(d,u){const f=RG.floor,sg=RG.sgn;for(let i=0;i<4;i++){const A=f[i],B=f[(i+1)%4];if(sg*((B[0]-A[0])*(u-A[1])-(B[1]-A[1])*(d-A[0]))<-1e-9)return false;}return true;}
 function leftU(d){return RG.uL*d/RG.L;}
 function apertureRects(s){
   if(s.U<=5e-4||s.Ef<=5e-4) return [];
-  const [u0,u1]=winU(), z0=P.sill, z1=P.sill+P.wh;
+  const [u0,u1]=winU(), [z0,z1]=winZ();
   const a=s.Nr*P.wallT/s.Ef;
   let uLo=Math.max(u0,u0+a), uHi=Math.min(u1,u1+a);
   let zHi=z1-s.U*P.wallT/s.Ef;
-  if(P.ohD>0) zHi=Math.min(zHi, z1+P.ohOff-s.U*(P.wallT+P.ohD)/s.Ef);
+  if(P.ohD>0) zHi=Math.min(zHi, ohZ()-s.U*(P.wallT+P.ohD)/s.Ef);
   if(P.balD>0){const b=s.Nr*P.balD/s.Ef; uLo=Math.max(uLo,P.oa+b); uHi=Math.min(uHi,P.oa+P.ow+b); zHi=Math.min(zHi,P.oz-s.U*P.balD/s.Ef);}
   if(uHi-uLo<=1e-6||zHi-z0<=1e-6) return [];
-  const uc=(u0+u1)/2, m=P.mull/2, segs=[];
+  const uc=(u0+u1)/2, m=mullW()/2, segs=[];
   if(!P.closeL&&uc-m>uLo) segs.push([uLo,Math.min(uHi,uc-m)]);
   if(!P.closeR&&uc+m<uHi) segs.push([Math.max(uLo,uc+m),uHi]);
   if(!P.closeL&&!P.closeR&&m===0&&segs.length===2) segs.splice(0,2,[uLo,uHi]);
@@ -698,11 +709,11 @@ function skyLum(st,x,y,z){
   if(st.clear) return st.k*fClear(Math.acos(clamp(x*st.S[0]+y*st.S[1]+z*st.S[2],-1,1)))*phiClear(z);
   return st.k*(1+2*z)/3;
 }
-function winGeo(){const [u0,u1]=winU(),uc=(u0+u1)/2,m=P.mull/2,segs=[];if(!P.closeL)segs.push([u0,uc-m]);if(!P.closeR)segs.push([uc+m,u1]);return {u0,u1,z0:P.sill,z1:P.sill+P.wh,segs:segs.filter(q=>q[1]-q[0]>1e-6)};}
+function winGeo(){const [u0,u1]=winU(),uc=(u0+u1)/2,m=mullW()/2,segs=[],[z0,z1]=winZ();if(!P.closeL)segs.push([u0,uc-m]);if(!P.closeR)segs.push([uc+m,u1]);return {u0,u1,z0,z1,segs:segs.filter(q=>q[1]-q[0]>1e-6)};}
 function passOut(G,u,z,ef,lat,up){
   const t=P.wallT/ef, uo=u+lat*t, zo=z+up*t;
   if(uo<G.u0||uo>G.u1||zo<G.z0||zo>G.z1) return false;
-  if(P.ohD>0&&up>0&&z+up*(P.wallT+P.ohD)/ef>G.z1+P.ohOff) return false;
+  if(P.ohD>0&&up>0&&z+up*(P.wallT+P.ohD)/ef>ohZ()) return false;
   if(P.balD>0){const k=P.balD/ef, ub=u+lat*k, zb=z+up*k; if(ub<P.oa||ub>P.oa+P.ow||zb<0||zb>P.oz) return false;}
   return true;
 }
@@ -724,7 +735,7 @@ function buildRad(){
   for(let i=0;i<nx;i++)for(let j=0;j<ny;j++){const pc=clipConvex([[i*dx,j*dy],[(i+1)*dx,j*dy],[(i+1)*dx,(j+1)*dy],[i*dx,(j+1)*dy]],RG.floor), A=Math.abs(polyArea(pc)); if(A<1e-3)continue;
     let cx=0,cy=0;for(const q of pc){cx+=q[0];cy+=q[1];}cx/=pc.length;cy/=pc.length;
     pt.push({c:[cx,cy,0],n:[0,0,1],A,rho:LX.rf,face:'floor',poly:pc}); pt.push({c:[cx,cy,H],n:[0,0,-1],A,rho:LX.rc,face:'ceil'});}
-  const [u0,u1]=winU(), wz0=P.sill, wz1=P.sill+P.wh;
+  const [u0,u1]=winU(), [wz0,wz1]=winZ();
   for(const k of ['win','right','back','left']){const wl=RG.walls[k], ns=Math.max(1,Math.round(wl.len/h)), nz=Math.max(1,Math.round(H/h)), ds=wl.len/ns, dz=H/nz;
     for(let a=0;a<ns;a++)for(let b=0;b<nz;b++){const s0=a*ds,s1=s0+ds,z0=b*dz,z1=z0+dz,sm=(s0+s1)/2; let rho=LX.rw;
       if(k==='win'){const ov=Math.max(0,Math.min(s1,u1)-Math.max(s0,u0))*Math.max(0,Math.min(z1,wz1)-Math.max(z0,wz0)); rho*=1-ov/(ds*dz);}
@@ -741,7 +752,7 @@ function buildRad(){
   for(let i=0;i<n;i++){const p=pt[i]; if(p.face==='win')continue;
     for(const q of smp){const vx=-p.c[0],vy=q[0]-p.c[1],vz=q[1]-p.c[2],r2=Math.max(vx*vx+vy*vy+vz*vz,0.04),r=Math.sqrt(r2),dx_=vx/r,dy_=vy/r,dz_=vz/r;
       const cp=p.n[0]*dx_+p.n[1]*dy_+p.n[2]*dz_, ef=-dx_; if(cp<=0||ef<=1e-6)continue; const ok=passOut(G,q[0],q[1],ef,dy_,dz_); if(!ok&&!(P.balD>0))continue;
-      V[i*218+(ok?cellOf(ef*sf+dy_*cf,ef*cf-dy_*sf,dz_):217)]+=LX.tau*cp*ef*q[2]/r2;}}
+      V[i*218+(ok?cellOf(ef*sf+dy_*cf,ef*cf-dy_*sf,dz_):217)]+=tauW()*cp*ef*q[2]/r2;}}
   const byFace={}; pt.forEach((p,i)=>{(byFace[p.face]=byFace[p.face]||[]).push(i); if(p.poly){let a=1e9,b=-1e9,c=1e9,d=-1e9;for(const q of p.poly){a=Math.min(a,q[0]);b=Math.max(b,q[0]);c=Math.min(c,q[1]);d=Math.max(d,q[1]);}p.bb=[a,b,c,d];}});
   const wFor=(px,py,pz)=>{const g=new Float64Array(n);for(let j=0;j<n;j++){const pj=pt[j],vx=pj.c[0]-px,vy=pj.c[1]-py,vz=pj.c[2]-pz,r2=vx*vx+vy*vy+vz*vz,r=Math.sqrt(r2);
       const cp=vz/r, cj=-(pj.n[0]*vx+pj.n[1]*vy+pj.n[2]*vz)/r; if(cp>0&&cj>0) g[j]=cp*cj*pj.A/(Math.PI*r2+pj.A);}
@@ -756,7 +767,7 @@ function buildRad(){
 function sunE0(st,R){
   const out=[]; const s=st.s; if(st.Edn<=0||st.sp.alt<=P.obs||s.Ef<=5e-4||s.U<=0) return out;
   const rects=apertureRects(s); if(!rects.length) return out; const pp=patches(s,rects);
-  for(const f in pp){ if(!pp[f].length) continue; const cosF=f==='floor'?s.U:(RG.walls[f].o[0]*s.Ef+RG.walls[f].o[1]*s.Nr); if(cosF<=0)continue; const Es=LX.tau*st.Edn*cosF;
+  for(const f in pp){ if(!pp[f].length) continue; const cosF=f==='floor'?s.U:(RG.walls[f].o[0]*s.Ef+RG.walls[f].o[1]*s.Nr); if(cosF<=0)continue; const Es=tauW()*st.Edn*cosF;
     for(const sp of pp[f]){let a=1e9,b=-1e9,c=1e9,d=-1e9;for(const q of sp){a=Math.min(a,q[0]);b=Math.max(b,q[0]);c=Math.min(c,q[1]);d=Math.max(d,q[1]);}
       for(const i of R.byFace[f]||[]){const p=R.pt[i],bb=p.bb; if(bb[0]>b||bb[1]<a||bb[2]>d||bb[3]<c)continue; const ov=Math.abs(polyArea(clipConvex(sp,p.poly))); if(ov>1e-6) out.push([i,Es*ov/p.A]);}}}
   return out;
@@ -768,7 +779,7 @@ function scAt(st,G,smp,d,u,z){
   for(const q of smp){const vu=q[0]-u, vz=q[1]-z; if(vz<=0)continue; const r2=d*d+vu*vu+vz*vz, r=Math.sqrt(r2), ef=d/r, lat=vu/r, up=vz/r;
     if(!passOut(G,q[0],q[1],ef,lat,up)){sc+=st.Lb*up*ef*q[2]/r2; continue;}
     sc+=skyLum(st,ef*st.sf+lat*st.cf,ef*st.cf-lat*st.sf,up)*up*ef*q[2]/r2;}
-  return LX.tau*sc;
+  return tauW()*sc;
 }
 /* o raio de sol chega ao ponto (d,u,z)? volta pela direção do sol até a janela e testa folhas, montante, parede e beiral */
 function sunHits(sp,s,G,d,u,z){
@@ -777,7 +788,7 @@ function sunHits(sp,s,G,d,u,z){
   if(zi<G.z0||zi>G.z1||!G.segs.some(q=>ui>=q[0]&&ui<=q[1])) return false;
   return passOut(G,ui,zi,s.Ef,-s.Nr,s.U)&&!rayBox([d,u,z],[-s.Ef,-s.Nr,s.U],t);
 }
-function directAt(st,G,d,u,z){return st.Edn>0&&sunHits(st.sp,st.s,G,d,u,z)?LX.tau*st.Edn*st.s.U:0;}
+function directAt(st,G,d,u,z){return st.Edn>0&&sunHits(st.sp,st.s,G,d,u,z)?tauW()*st.Edn*st.s.U:0;}
 /* ---------- Furos (câmara escura) ---------- */
 let HOLES=[];
 const HCOL=i=>css('--h-'+(i%4+1));
@@ -957,7 +968,7 @@ function draw3D(){
   const cam=[tgt[0]+R*cp*Math.cos(v.yaw*rad),tgt[1]+R*cp*Math.sin(v.yaw*rad),tgt[2]+R*Math.sin(v.pitch*rad)];
   const fwd=norm(sub(tgt,cam)), right=norm(cross(fwd,[0,0,1])), up=cross(right,fwd);
   const raw=p=>{const q=sub(p,cam),z=dot(q,fwd);return [dot(q,right)/z,dot(q,up)/z];};
-  const [u0,u1]=winU(), z0=P.sill, z1=P.sill+P.wh, zo=z1+P.ohOff;
+  const [u0,u1]=winU(), [z0,z1]=winZ(), zo=ohZ(), mw=mullW();
   const s=E.s, sunUp=E.sp.alt>0, front=s.Ef>0, HT=getHeat(), LM=state.mode==='lux'?getLuxMap():null, HM=state.mode==='holes';
   const sunDir=norm([-s.Ef,-s.Nr,s.U]);
   const wc=[0,(u0+u1)/2,(z0+z1)/2], sd=Math.max(1.5,Math.max(Lr,Wr)*0.25)+P.balD;
@@ -1010,7 +1021,7 @@ function draw3D(){
   {const uc=(u0+u1)/2;
    if(ROOM.leaves&&P.closeL) poly([[0,u0,z0],[0,uc,z0],[0,uc,z1],[0,u0,z1]],alpha(C.ink2,0.75),null);
    if(ROOM.leaves&&P.closeR) poly([[0,uc,z0],[0,u1,z0],[0,u1,z1],[0,uc,z1]],alpha(C.ink2,0.75),null);
-   if(P.mull>0) poly([[0,uc-P.mull/2,z0],[0,uc+P.mull/2,z0],[0,uc+P.mull/2,z1],[0,uc-P.mull/2,z1]],C.ink2,null);}
+   if(mw>0) poly([[0,uc-mw/2,z0],[0,uc+mw/2,z0],[0,uc+mw/2,z1],[0,uc-mw/2,z1]],C.ink2,null);}
   if(P.ohD>0) poly([[-P.wallT,0,zo],[-P.wallT-P.ohD,0,zo],[-P.wallT-P.ohD,Wr,zo],[-P.wallT,Wr,zo]],alpha(C.ink2,0.35),C.ink2,1);
   if(!balBack) balcony();
   // mesa do computador, cadeira e altura do rosto
@@ -1094,10 +1105,11 @@ function drawPlan(){
   for(const k in T){pathXY(corners(k));ctx.fillStyle=col[k];ctx.fill();}
   // janela
   const [u0,u1]=winU(), uc=(u0+u1)/2;
-  quadFace('win',u0,P.sill,u1,P.sill+P.wh,C.sky);
-  if(ROOM.leaves&&P.closeL) quadFace('win',u0,P.sill,uc,P.sill+P.wh,alpha(C.ink2,0.75));
-  if(ROOM.leaves&&P.closeR) quadFace('win',uc,P.sill,u1,P.sill+P.wh,alpha(C.ink2,0.75));
-  if(P.mull>0) quadFace('win',uc-P.mull/2,P.sill,uc+P.mull/2,P.sill+P.wh,C.ink2);
+  const [wz0,wz1]=winZ(), mw=mullW();
+  quadFace('win',u0,wz0,u1,wz1,C.sky);
+  if(ROOM.leaves&&P.closeL) quadFace('win',u0,wz0,uc,wz1,alpha(C.ink2,0.75));
+  if(ROOM.leaves&&P.closeR) quadFace('win',uc,wz0,u1,wz1,alpha(C.ink2,0.75));
+  if(mw>0) quadFace('win',uc-mw/2,wz0,uc+mw/2,wz1,C.ink2);
   const mode=state.mode, HT=getHeat(), g=HT&&HT.g, max=HT?HT.max:0;
   if(g){
     if(max>0) for(const k in T){const G=g[k]; if(!G)continue;
@@ -1118,7 +1130,7 @@ function drawPlan(){
   ctx.restore();
   ctx.strokeStyle=C.ink3;ctx.lineWidth=1;
   for(const k in T){pathXY(corners(k));ctx.stroke();}
-  pathXY([T.win(u0,P.sill),T.win(u1,P.sill),T.win(u1,P.sill+P.wh),T.win(u0,P.sill+P.wh)]);ctx.strokeStyle=C.ink2;ctx.lineWidth=1.5;ctx.stroke();
+  pathXY([T.win(u0,wz0),T.win(u1,wz0),T.win(u1,wz1),T.win(u0,wz1)]);ctx.strokeStyle=C.ink2;ctx.lineWidth=1.5;ctx.stroke();
   // mesa do computador
   if(furnOn()){const bs=boxes(), rc=b=>[[b.lo[1],b.lo[0]],[b.hi[1],b.lo[0]],[b.hi[1],b.hi[0]],[b.lo[1],b.hi[0]]];
     for(const i of bs.map((_,i)=>i).sort((a,b)=>bs[a].hi[2]-bs[b].hi[2])){const b=bs[i];
@@ -1307,7 +1319,7 @@ function readParams(){
 /* ---------- Cômodos ---------- */
 const ROOMS={
   valinhos:{sub:'Janela a leste em Valinhos (SP) · sol direto e luz natural ao longo de 2026',leaves:true,refs:null,
-    P:{W:3,L:4.2,wb:3,H:2.7,ww:1.2,wOff:0.9,wh:0.9,sill:1.05,mull:0.13,wallT:0.15,ohD:0.87,ohOff:0.68,facade:90,lat:-22.97,lon:-47,obs:0,closeL:false,closeR:false,balD:0,oa:0,ow:0,oz:0},
+    P:{W:3,L:4.2,wb:3,H:2.7,ww:1.2,wOff:0.9,wh:0.9,sill:1.03,mull:0.13,wallT:0.15,ohD:1.01,ohOff:0.83,facade:90,lat:-22.97,lon:-47,obs:0,closeL:false,closeR:false,glassOpen:false,balD:0,oa:0,ow:0,oz:0},
     desk:{d:1.55,u:0.9,l:1,w:0.6,z:1.3,face:'u'},
     furnOn:true, furn:[{k:'cama',d:0,u:2,l:2.25,w:1,h:0.55,r:0},{k:'criado',d:0.1,u:1.47,l:0.45,w:0.47,h:0.6,r:0},{k:'gaveteiro',d:0,u:0,l:0.85,w:0.65,h:1.05,r:0},{k:'cadeira',d:1.65,u:1.3,l:0.42,w:0.42,h:0.85,r:0},
       {k:'giratoria',d:1.65,u:0.17,l:0.5,w:0.52,h:0.95,r:2},{k:'gabinete',d:2.6,u:0.67,l:0.33,w:0.42,h:0.45,r:0},{k:'estanteF',d:3.9,u:0.45,l:0.3,w:0.8,h:1.85,r:0},{k:'estanteL',d:3.35,u:0,l:0.8,w:0.3,h:1.85,r:0},{k:'mala',d:3.85,u:1.25,l:0.35,w:0.4,h:0.95,r:0}],
@@ -1320,7 +1332,7 @@ const ROOMS={
 };
 const ROOM_DEFAULTS=JSON.parse(JSON.stringify(ROOMS));
 let ROOM_ID='valinhos', ROOM=ROOMS.valinhos;
-function saveRooms(){ROOM.P=Object.assign({},ROOM.P,pickP()); ROOM.LX=Object.assign({},LX); try{localStorage.setItem('insol-rooms-v1',JSON.stringify({rev:5,id:ROOM_ID,rooms:{valinhos:{P:ROOMS.valinhos.P,LX:ROOMS.valinhos.LX,pick:ROOMS.valinhos.pick||null,holes:ROOMS.valinhos.holes,desk:ROOMS.valinhos.desk,furn:ROOMS.valinhos.furn,furnOn:ROOMS.valinhos.furnOn},sp:{P:ROOMS.sp.P,LX:ROOMS.sp.LX,pick:ROOMS.sp.pick||null,holes:ROOMS.sp.holes,desk:ROOMS.sp.desk}}}));}catch(_){}}
+function saveRooms(){ROOM.P=Object.assign({},ROOM.P,pickP()); ROOM.LX=Object.assign({},LX); try{localStorage.setItem('insol-rooms-v1',JSON.stringify({rev:6,id:ROOM_ID,rooms:{valinhos:{P:ROOMS.valinhos.P,LX:ROOMS.valinhos.LX,pick:ROOMS.valinhos.pick||null,holes:ROOMS.valinhos.holes,desk:ROOMS.valinhos.desk,furn:ROOMS.valinhos.furn,furnOn:ROOMS.valinhos.furnOn},sp:{P:ROOMS.sp.P,LX:ROOMS.sp.LX,pick:ROOMS.sp.pick||null,holes:ROOMS.sp.holes,desk:ROOMS.sp.desk}}}));}catch(_){}}
 function pickP(){const o={};for(const k in ROOM_DEFAULTS[ROOM_ID].P) o[k]=P[k];return o;}
 /* Configuração salva antes da sacada: o loft media a partir do vão externo e não tinha viga nem caixilho */
 function migrate(j){
@@ -1331,6 +1343,9 @@ function migrate(j){
   /* rev 4: mesa do quarto reposicionada pela foto; só troca o padrão antigo */
   if(rev<4&&v&&v.desk&&v.desk.d===1&&v.desk.u===0.87&&v.desk.l===1&&v.desk.w===0.6) for(const k of ['d','u','l','w']) delete v.desk[k];
   if(rev===4&&v&&v.desk&&v.desk.d===1.55&&v.desk.u===0.9&&v.desk.l===0.9&&v.desk.w===0.6) delete v.desk.l;
+  /* rev 6: beiral e peitoril pelas fotos de 27/12/2026 (09:11, 09:12, 09:40:57 e 09:43:29) com as de 26/12; só troca os padrões antigos */
+  if(rev>=3&&rev<6&&v&&v.P&&v.P.ohD===0.87&&v.P.ohOff===0.68){delete v.P.ohD; delete v.P.ohOff;}
+  if(rev<6&&v&&v.P&&v.P.sill===1.05) delete v.P.sill;
   if(rev<3&&v&&v.P&&v.P.ohD===0.25&&v.P.ohOff===(rev===2?0.12:0)){delete v.P.ohD; delete v.P.ohOff;}
   if(v&&v.P&&v.P.balD===undefined){if(v.P.sill===1.1)delete v.P.sill; if(v.P.mull===0.05)delete v.P.mull;}
   if(l&&l.P&&l.P.balD===undefined){const o=l.P; l.P={facade:o.facade,lat:o.lat,lon:o.lon}; if(o.obs>0)l.P.obs=o.obs; if(l.LX&&l.LX.tau===0.78)delete l.LX.tau;
@@ -1348,13 +1363,14 @@ function fillInputs(){
   {const k=ROOM.desk; set('kD',k.d);set('kU',k.u);set('kL',k.l);set('kW',k.w);set('kZ',k.z);}
   set('pTau',l.tau*100);set('pRf',l.rf*100);set('pRw',l.rw*100);set('pRc',l.rc*100);set('pHwp',l.hwp);
   document.querySelectorAll('[data-leaf]').forEach(b=>b.classList.toggle('on',(b.dataset.v==='1')===!!p['close'+b.dataset.leaf]));
+  document.querySelectorAll('[data-glass]').forEach(b=>b.classList.toggle('on',(b.dataset.glass==='1')===!!p.glassOpen));
   document.querySelectorAll('.leaf,.leafnote').forEach(el=>el.hidden=!ROOM.leaves); document.getElementById('noLeaves').hidden=ROOM.leaves;
   document.querySelector('[data-tab="janela"]').textContent=ROOM.leaves?'Folhas':'Janela';
   document.getElementById('roomSub').textContent=ROOM.sub;
   document.querySelectorAll('[data-room]').forEach(b=>{const on=b.dataset.room===ROOM_ID;b.classList.toggle('on',on);b.setAttribute('aria-selected',on);});
 }
 function selectRoom(id){
-  ROOM_ID=id; ROOM=ROOMS[id]; Object.assign(P,{closeL:false,closeR:false},ROOM.P); Object.assign(LX,ROOM.LX); PICK=ROOM.pick?{d:ROOM.pick.d,u:ROOM.pick.u}:null; HOLES=(ROOM.holes||[]).map(h=>({x:h.x,z:h.z})); DESK=ROOM.desk; SEL=null; FV++; furnToggleUI();
+  ROOM_ID=id; ROOM=ROOMS[id]; Object.assign(P,{closeL:false,closeR:false,glassOpen:false},ROOM.P); Object.assign(LX,ROOM.LX); PICK=ROOM.pick?{d:ROOM.pick.d,u:ROOM.pick.u}:null; HOLES=(ROOM.holes||[]).map(h=>({x:h.x,z:h.z})); DESK=ROOM.desk; SEL=null; FV++; furnToggleUI();
   fillInputs(); if(!readParams()) return;
   luxVer++; ANN=computeAnnual(); dayHeat=null; yearHeat=null; luxMapC=null; dayLuxC=null;
   if(!PICK&&state.metric==='pt'){state.metric='total'; document.getElementById('metric').value='total';}
@@ -1385,6 +1401,11 @@ document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()
 document.querySelectorAll('[data-leaf]').forEach(b=>b.addEventListener('click',()=>{
   const k='close'+b.dataset.leaf, v=b.dataset.v==='1'; if(P[k]===v) return; P[k]=v; ROOM.P[k]=v; saveRooms();
   document.querySelectorAll('[data-leaf="'+b.dataset.leaf+'"]').forEach(x=>x.classList.toggle('on',x===b));
+  luxVer++; ANN=computeAnnual(); dayHeat=null; yearHeat=null; renderAll();
+}));
+document.querySelectorAll('[data-glass]').forEach(b=>b.addEventListener('click',()=>{
+  const v=b.dataset.glass==='1'; if(!!P.glassOpen===v) return; P.glassOpen=v; ROOM.P.glassOpen=v; saveRooms();
+  document.querySelectorAll('[data-glass]').forEach(x=>x.classList.toggle('on',x===b));
   luxVer++; ANN=computeAnnual(); dayHeat=null; yearHeat=null; renderAll();
 }));
 function leafLabels(){document.getElementById('lblL').textContent='lado '+cardinal(P.facade-90); document.getElementById('lblR').textContent='lado '+cardinal(P.facade+90);}
