@@ -241,14 +241,14 @@ header .sub{flex-basis:100%}
         <fieldset>
           <legend>Cômodo</legend>
           <div class="f"><label for="pW">Largura (parede da janela), m</label><input id="pW" type="number" step="0.05" min="1" value="3"></div>
-          <div class="f"><label for="pL">Profundidade, m</label><input id="pL" type="number" step="0.05" min="1" value="4.2"></div>
+          <div class="f"><label for="pL">Profundidade, m</label><input id="pL" type="number" step="0.05" min="1" value="4.55"></div>
           <div class="f"><label for="pWb">Largura da parede do fundo, m</label><input id="pWb" type="number" step="0.05" min="0.5" value="3"></div>
           <div class="f"><label for="pH">Pé-direito, m<span class="est">estimado</span></label><input id="pH" type="number" step="0.05" min="2" value="2.7"></div>
         </fieldset>
         <fieldset>
           <legend>Janela (vidro fechado)</legend>
           <div class="f"><label for="pWW">Largura, m</label><input id="pWW" type="number" step="0.05" min="0.2" value="1.2"></div>
-          <div class="f"><label for="pWOff">Distância do canto esquerdo, m</label><input id="pWOff" type="number" step="0.05" min="0" value="0.9"></div>
+          <div class="f"><label for="pWOff">Distância do canto esquerdo, m</label><input id="pWOff" type="number" step="0.01" min="0" value="0.87"></div>
           <div class="f"><label for="pWH">Altura, m</label><input id="pWH" type="number" step="0.05" min="0.2" value="0.9"></div>
           <div class="f"><label for="pSill">Peitoril (piso → base), m<span class="est">estimado</span></label><input id="pSill" type="number" step="0.05" min="0" value="1.1"></div>
           <div class="f"><label for="pMull">Montante central, cm<span class="est">estimado</span></label><input id="pMull" type="number" step="1" min="0" value="5"></div>
@@ -256,8 +256,8 @@ header .sub{flex-basis:100%}
         </fieldset>
         <fieldset>
           <legend>Beiral</legend>
-          <div class="f"><label for="pOhD">Projeção, cm<span class="est">estimado</span></label><input id="pOhD" type="number" step="1" min="0" value="90"></div>
-          <div class="f"><label for="pOhOff">Altura acima do topo da janela, cm<span class="est">estimado</span></label><input id="pOhOff" type="number" step="1" min="0" value="82"></div>
+          <div class="f"><label for="pOhD">Projeção, cm<span class="est">estimado</span></label><input id="pOhD" type="number" step="1" min="0" value="87"></div>
+          <div class="f"><label for="pOhOff">Altura acima do topo da janela, cm<span class="est">estimado</span></label><input id="pOhOff" type="number" step="1" min="0" value="77"></div>
         </fieldset>
         <fieldset id="fsBal">
           <legend>Sacada coberta à frente da janela</legend>
@@ -421,7 +421,7 @@ header .sub{flex-basis:100%}
 "use strict";
 const rad=Math.PI/180, deg=180/Math.PI;
 const MONTHS=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
-const P={W:3,L:4.2,H:2.7,ww:1.2,wh:0.9,sill:1.1,mull:0.05,wallT:0.25,ohD:0.9,ohOff:0.82,facade:90,lat:-22.97,lon:-47,tz:-3,year:2026,alt_km:0.66,closeL:false,closeR:false,wb:3,wOff:0.9,obs:0};
+const P={W:3,L:4.55,H:2.7,ww:1.2,wh:0.9,sill:1.1,mull:0.05,wallT:0.25,ohD:0.87,ohOff:0.77,facade:90,lat:-22.97,lon:-47,tz:-3,year:2026,alt_km:0.66,closeL:false,closeR:false,wb:3,wOff:0.87,obs:0};
 const T0=240, T1=1200, STEP=5, ROWS=(T1-T0)/STEP, NDAYS=365;
 let CELL=0.05;
 const state={doy:304,minute:480,view:{yaw:205,pitch:42},mode:'instant',metric:'total',playing:false};
@@ -1322,10 +1322,10 @@ function readParams(){
 /* ---------- Cômodos ---------- */
 const ROOMS={
   valinhos:{sub:'Janela a leste em Valinhos (SP) · sol direto e luz natural ao longo de 2026',leaves:true,refs:null,
-    P:{W:3,L:4.2,wb:3,H:2.7,ww:1.2,wOff:0.9,wh:0.9,sill:1.03,mull:0.13,wallT:0.25,ohD:0.9,ohOff:0.82,facade:90,lat:-22.97,lon:-47,obs:0,closeL:false,closeR:false,glassOpen:false,balD:0,oa:0,ow:0,oz:0},
+    P:{W:3,L:4.55,wb:3,H:2.7,ww:1.2,wOff:0.87,wh:0.9,sill:1.03,mull:0.13,wallT:0.25,ohD:0.87,ohOff:0.77,facade:90,lat:-22.97,lon:-47,obs:0,closeL:false,closeR:false,glassOpen:false,balD:0,oa:0,ow:0,oz:0},
     desk:{d:1.55,u:0.9,l:1,w:0.6,z:1.3,face:'u'},
     furnOn:true, furn:[{k:'cama',d:0,u:2,l:2.25,w:1,h:0.55,r:0},{k:'criado',d:0.1,u:1.47,l:0.45,w:0.47,h:0.6,r:0},{k:'gaveteiro',d:0,u:0,l:0.85,w:0.65,h:1.05,r:0},{k:'cadeira',d:1.65,u:1.3,l:0.42,w:0.42,h:0.85,r:0},
-      {k:'giratoria',d:1.65,u:0.17,l:0.5,w:0.52,h:0.95,r:2},{k:'gabinete',d:2.6,u:0.67,l:0.33,w:0.42,h:0.45,r:0},{k:'estanteF',d:3.9,u:0.45,l:0.3,w:0.8,h:1.85,r:0},{k:'estanteL',d:3.35,u:0,l:0.8,w:0.3,h:1.85,r:0},{k:'mala',d:3.85,u:1.25,l:0.35,w:0.4,h:0.95,r:0}],
+      {k:'giratoria',d:1.65,u:0.17,l:0.5,w:0.52,h:0.95,r:2},{k:'gabinete',d:2.6,u:0.67,l:0.33,w:0.42,h:0.45,r:0},{k:'estanteF',d:4.25,u:0.45,l:0.3,w:0.8,h:1.85,r:0},{k:'estanteL',d:3.35,u:0,l:0.8,w:0.3,h:1.85,r:0},{k:'mala',d:4.2,u:1.25,l:0.35,w:0.4,h:0.95,r:0}],
     LX:{tau:0.75,rf:0.3,rw:0.6,rc:0.8,hwp:0.75},holes:[{x:0.6,z:0.89},{x:0.91,z:0.01}]},
   sp:{sub:'Loft de 85 m², janela de 3,8 m atrás de uma sacada coberta voltada a S (175°, medido) · Brooklin, São Paulo',leaves:false,bal:true,
     refs:[['sofá',0.7,1.6],['mesa do computador',3,1.6],['cama da suíte',9.55,2.8]],
@@ -1335,7 +1335,7 @@ const ROOMS={
 };
 const ROOM_DEFAULTS=JSON.parse(JSON.stringify(ROOMS));
 let ROOM_ID='valinhos', ROOM=ROOMS.valinhos;
-function saveRooms(){ROOM.P=Object.assign({},ROOM.P,pickP()); ROOM.LX=Object.assign({},LX); try{localStorage.setItem('insol-rooms-v1',JSON.stringify({rev:7,id:ROOM_ID,rooms:{valinhos:{P:ROOMS.valinhos.P,LX:ROOMS.valinhos.LX,pick:ROOMS.valinhos.pick||null,holes:ROOMS.valinhos.holes,desk:ROOMS.valinhos.desk,furn:ROOMS.valinhos.furn,furnOn:ROOMS.valinhos.furnOn},sp:{P:ROOMS.sp.P,LX:ROOMS.sp.LX,pick:ROOMS.sp.pick||null,holes:ROOMS.sp.holes,desk:ROOMS.sp.desk}}}));}catch(_){}}
+function saveRooms(){ROOM.P=Object.assign({},ROOM.P,pickP()); ROOM.LX=Object.assign({},LX); try{localStorage.setItem('insol-rooms-v1',JSON.stringify({rev:8,id:ROOM_ID,rooms:{valinhos:{P:ROOMS.valinhos.P,LX:ROOMS.valinhos.LX,pick:ROOMS.valinhos.pick||null,holes:ROOMS.valinhos.holes,desk:ROOMS.valinhos.desk,furn:ROOMS.valinhos.furn,furnOn:ROOMS.valinhos.furnOn},sp:{P:ROOMS.sp.P,LX:ROOMS.sp.LX,pick:ROOMS.sp.pick||null,holes:ROOMS.sp.holes,desk:ROOMS.sp.desk}}}));}catch(_){}}
 function pickP(){const o={};for(const k in ROOM_DEFAULTS[ROOM_ID].P) o[k]=P[k];return o;}
 /* Configuração salva antes da sacada: o loft media a partir do vão externo e não tinha viga nem caixilho */
 function migrate(j){
@@ -1353,13 +1353,19 @@ function migrate(j){
   if(rev===6&&v&&v.P&&v.P.ohD===1.01&&v.P.ohOff===0.83&&v.P.wallT===0.15){delete v.P.ohD; delete v.P.ohOff;}
   if(rev<3&&v&&v.P&&v.P.ohD===0.25&&v.P.ohOff===(rev===2?0.12:0)){delete v.P.ohD; delete v.P.ohOff;}
   if(rev<7&&v&&v.P&&v.P.ohD===undefined&&v.P.wallT===0.15) delete v.P.wallT;
+  /* rev 8: medidas da planta (profundidade, janela e altura do beiral) e coordenadas arredondadas; só troca os padrões antigos */
+  if(rev<8){
+    if(v&&v.P){if(rev===7&&v.P.ohD===0.9&&v.P.ohOff===0.82){delete v.P.ohD; delete v.P.ohOff;} if(v.P.L===4.2)delete v.P.L; if(v.P.wOff===0.9)delete v.P.wOff;}
+    if(v&&Array.isArray(v.furn)) for(const q of v.furn){if(q.k==='estanteF'&&q.d===3.9)q.d=4.25; if(q.k==='mala'&&q.d===3.85)q.d=4.2;}
+    for(const k in j.rooms){const o=j.rooms[k].P, d=ROOMS[k]&&ROOMS[k].P; if(o&&d&&Math.abs(o.lat-d.lat)<0.02&&Math.abs(o.lon-d.lon)<0.02){delete o.lat; delete o.lon;}}
+  }
   if(v&&v.P&&v.P.balD===undefined){if(v.P.sill===1.1)delete v.P.sill; if(v.P.mull===0.05)delete v.P.mull;}
   if(l&&l.P&&l.P.balD===undefined){const o=l.P; l.P={facade:o.facade,lat:o.lat,lon:o.lon}; if(o.obs>0)l.P.obs=o.obs; if(l.LX&&l.LX.tau===0.78)delete l.LX.tau;
     if(l.pick){const d=l.pick.d-2.55,u=l.pick.u-0.386; l.pick=d>0&&u>0?{d,u}:null;}}
 }
 function loadRooms(){try{const j=JSON.parse(localStorage.getItem('insol-rooms-v1')||'null'); if(!j)return; migrate(j); for(const k in j.rooms) if(ROOMS[k]){if(j.rooms[k].desk)Object.assign(ROOMS[k].desk,j.rooms[k].desk);Object.assign(ROOMS[k].P,j.rooms[k].P);Object.assign(ROOMS[k].LX,j.rooms[k].LX);ROOMS[k].pick=j.rooms[k].pick||null; if(Array.isArray(j.rooms[k].holes)) ROOMS[k].holes=j.rooms[k].holes;
     if(ROOMS[k].furn){ROOMS[k].furnOn=j.rooms[k].furnOn!==false; if(Array.isArray(j.rooms[k].furn)) for(const q of j.rooms[k].furn){const it=ROOMS[k].furn.find(x=>x.k===q.k); if(it) for(const f of ['d','u','l','w','h','r']) if(isFinite(q[f])) it[f]=+q[f];}}}
-  {const q=ROOMS.sp.P; if(q.facade===157.5) q.facade=175; if(q.lat===-23.6&&q.lon===-46.69){q.lat=-23.6; q.lon=-46.69;}} if(ROOMS[j.id]) ROOM_ID=j.id;}catch(_){}}
+  {const q=ROOMS.sp.P; if(q.facade===157.5) q.facade=175;} if(ROOMS[j.id]) ROOM_ID=j.id;}catch(_){}}
 function fillInputs(){
   const set=(id,v)=>{document.getElementById(id).value=+(+v).toFixed(4);};
   const p=ROOM.P,l=ROOM.LX;
